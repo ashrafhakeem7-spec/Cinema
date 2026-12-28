@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cinema Watchlist — Velvet Noir Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090708;
+      --surface: #141013;
+      --surface-2: #1e171b;
+      --text: #f7f2e7;
+      --muted: #b8aa96;
+      --gold: #d4af37;
+      --gold-bright: #f0d78c;
+      --border: rgba(212, 175, 55, 0.24);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Tajawal", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% -8%, rgba(212, 175, 55, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 85% 15%, rgba(92, 20, 36, 0.28) 0%, transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 14px 56px;
+    }
+
+    header {
+      background: linear-gradient(160deg, rgba(28, 20, 24, 0.94), rgba(14, 11, 13, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(240, 215, 140, 0.18);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-bright);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Amiri", serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .sub {
+      margin: 6px 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .progress-wrap { margin-bottom: 14px; }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .bar {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #9f7918, var(--gold), var(--gold-bright));
+      transition: width 0.25s ease;
+    }
+
+    .controls { display: grid; gap: 10px; }
+
+    .search {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .chip.active {
+      background: linear-gradient(135deg, #c79c28, var(--gold-bright));
+      border-color: var(--gold-bright);
+      color: #161006;
+      font-weight: 800;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    }
+    @media (min-width: 980px) {
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(212, 175, 55, 0.2);
+    }
+
+    .poster {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      background: var(--poster-bg, linear-gradient(160deg, #2d141c 0%, #140f12 75%));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px;
+      cursor: pointer;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .poster::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(240, 215, 140, 0.24);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .poster-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(9, 7, 8, 0.78);
+      color: var(--gold-bright);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      backdrop-filter: blur(6px);
+    }
+
+    .art-layer {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .art-layer svg {
+      width: 66%;
+      max-width: 128px;
+      height: auto;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
+    }
+
+    .title-art {
+      font-family: "Amiri", serif;
+      font-weight: 700;
+      font-size: 16.5px;
+      line-height: 1.25;
+      color: var(--text);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .card-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+
+    .meta { font-size: 11.5px; color: var(--muted); }
+
+    .watch-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .watch-btn.done {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    dialog {
+      width: min(540px, 94vw);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 20px;
+      padding: 0;
+      background: linear-gradient(165deg, #1c1418, #110d0f);
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-banner {
+      padding: 20px;
+      background: var(--poster-bg, linear-gradient(160deg, #2d141c, #110d0f));
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .modal-art svg {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+    }
+
+    .modal-body {
+      padding: 18px 20px 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .close-btn {
+      background: rgba(9, 7, 8, 0.75);
+      color: var(--gold-bright);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    .synopsis {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="badge">VELVET NFC EDITION</span>
+        <h1>Cinema Watchlist</h1>
+      </div>
+      <p class="sub">أرشيف بصري مختار من 12 عملاً برموز هندسية مدمجة — اضغط على أي عمل لعرض اللمحة.</p>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressText">0 من 12 تمت مشاهدته</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="bar"><i id="progressBar"></i></div>
+      </div>
+
+      <div class="controls">
+        <input id="searchInput" class="search" type="search" placeholder="ابحث عن فيلم، مسلسل، أو أنمي..." />
+        <div id="filters" class="filters"></div>
+      </div>
+    </header>
+
+    <main id="grid" class="grid"></main>
+  </div>
+
+  <dialog id="modal">
+    <div class="modal-banner" id="mBanner">
+      <div class="modal-art" id="mArt"></div>
+      <div class="modal-head">
+        <div>
+          <span class="badge" id="mMeta"></span>
+          <h2 id="mTitle" style="margin:8px 0 0;font-family:'Amiri',serif;font-size:23px;color:var(--gold-bright);"></h2>
+        </div>
+        <button id="mClose" class="close-btn" type="button">إغلاق</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p id="mSynopsis" class="synopsis"></p>
+      <button id="mWatch" class="watch-btn" type="button"></button>
+    </div>
+  </dialog>
+
+  <script>
+    const STORAGE_KEY = "cinema_watchlist_seen_v1";
+
+    const ART = {
+      spore: `<svg viewBox="0 0 120 120" fill="none" stroke="#f0d78c" stroke-width="3">
+        <circle cx="60" cy="60" r="34" stroke-dasharray="6 6"/>
+        <circle cx="60" cy="60" r="14" fill="rgba(212,175,55,0.2)"/>
+        <path d="M60 12v14M60 94v14M12 60h14M94 60h14M26 26l10 10M84 84l10 10M94 26L84 36M36 84L26 94"/>
+      </svg>`,
+      cards: `<svg viewBox="0 0 120 120" fill="none" stroke="#f0d78c" stroke-width="3">
+        <rect x="24" y="20" width="44" height="64" rx="6" transform="rotate(-10 46 52)" fill="rgba(212,175,55,0.12)"/>
+        <rect x="52" y="34" width="44" height="64" rx="6" transform="rotate(12 74 66)" fill="rgba(92,20,36,0.35)"/>
+        <path d="M74 58l7 8-7 8-7-8z" fill="#f0d78c"/>
+      </svg>`,
+      shapes: `<svg viewBox="0 0 120 120" fill="none" stroke="#f0d78c" stroke-width="3">
+        <circle cx="40" cy="44" r="16"/>
+        <polygon points="82,28 98,60 66,60"/>
+        <rect x="38" y="70" width="44" height="28" rx="4"/>
+      </svg>`,
+      puzzle: `<svg viewBox="0 0 120 120" fill="none" stroke="#f0d78c" stroke-width="3">
+        <path d="M30 30h24a8 8 0 0 1 16 0h20v24a8 8 0 0 0 0 16v20H70a8 8 0 0 1-16 0H30V70a8 8 0 0 0 0-16V30z" fill="rgba(212,175,55,0.14)"/>
+        <text x="60" y="67" text-anchor="middle" fill="#f0d78c" stroke="none" font-size="22" font-weight="800">9</text>
+      </svg>`,
+      scales: `<svg viewBox="0 0 120 120" fill="none" stroke="#f0d78c" stroke-width="3">
+        <path d="M60 22v72M34 94h52M28 46h64"/>
+        <path d="M28 46l-10 22h20zM92 46l-10 22h20z" fill="rgba(212,175,55,0.16)"/>
+      </svg>`,
+      badge: `<svg viewBox="0 0 120 120" fill="none" stroke="#f0d78c" stroke-width="3">
+        <polygon points="60,18 96,34 90,76 60,102 30,76 24,34" fill="rgba(212,175,55,0.14)"/>
+        <path d="M60 36l8 16 18 2-13 13 3 18-16-9-16 9 3-18-13-13 18-2z" fill="#f0d78c" stroke="none"/>
+      </svg>`,
+      bars: `<svg viewBox="0 0 120 120" fill="none" stroke="#f0d78c" stroke-width="3">
+        <rect x="22" y="22" width="76" height="76" rx="8"/>
+        <path d="M40 22v76M60 22v76M80 22v76M22 68h76"/>
+      </svg>`,
+      radar: `<svg viewBox="0 0 120 120" fill="none" stroke="#f0d78c" stroke-width="3">
+        <circle cx="60" cy="60" r="38"/>
+        <circle cx="60" cy="60" r="22"/>
+        <circle cx="60" cy="60" r="6" fill="#f0d78c"/>
+        <path d="M60 60l28-20"/>
+      </svg>`,
+      book: `<svg viewBox="0 0 120 120" fill="none" stroke="#f0d78c" stroke-width="3">
+        <rect x="28" y="20" width="64" height="80" rx="6" fill="rgba(212,175,55,0.14)"/>
+        <path d="M42 20v80M54 44h24M54 60h18"/>
+      </svg>`,
+      crest: `<svg viewBox="0 0 120 120" fill="none" stroke="#f0d78c" stroke-width="3">
+        <circle cx="60" cy="60" r="36"/>
+        <path d="M34 74l12-32 14 18 14-18 12 32" fill="rgba(212,175,55,0.18)"/>
+        <circle cx="60" cy="34" r="5" fill="#f0d78c" stroke="none"/>
+      </svg>`,
+      ring: `<svg viewBox="0 0 120 120" fill="none" stroke="#f0d78c" stroke-width="3.5">
+        <circle cx="60" cy="60" r="34"/>
+        <circle cx="60" cy="60" r="22" stroke-dasharray="10 6"/>
+        <path d="M36 84L84 36"/>
+      </svg>`,
+      crown: `<svg viewBox="0 0 120 120" fill="none" stroke="#f0d78c" stroke-width="3">
+        <path d="M22 82l10-42 28 22 28-22 10 42H22z" fill="rgba(212,175,55,0.18)"/>
+        <path d="M22 92h76"/>
+      </svg>`
+    };
+
+    const ITEMS = [
+      { id: 1,  title: "The Last of Us",      type: "مسلسل", art: "spore",  bg: "radial-gradient(circle at top right, #2f5d46, #0d1411)", synopsis: "رحلة بقاء قاسية عبر عالم مدمّر بعد جائحة فطرية، حيث يرافق مهرب فتاة مراهقة قد تحمل مفتاح النجاة." },
+      { id: 2,  title: "Alice in Borderland",   type: "مسلسل", art: "cards",  bg: "radial-gradient(circle at top right, #9b1c2e, #140b0e)", synopsis: "شاب مهووس بالألعاب يجد نفسه وصديقيه في نسخة مهجورة من طوكيو تُجبرهم على خوض ألعاب بقاء دموية." },
+      { id: 3,  title: "لعبة الحبار",           type: "مسلسل", art: "shapes", bg: "radial-gradient(circle at top right, #d91b5c, #170b12)", synopsis: "متسابقون مثقلون بالديون يقبلون دعوة غامضة للتنافس في ألعاب طفولة قاتلة مقابل جائزة مالية ضخمة." },
+      { id: 4,  title: "9 ألغاز",               type: "مسلسل", art: "puzzle", bg: "radial-gradient(circle at top right, #3b4d6b, #0e121a)", synopsis: "تحقيق بوليسي مشوّق يتشابك فيه الغموض النفسي مع قطع أحجية تقود إلى حقيقة صادمة." },
+      { id: 5,  title: "سألقنكم درساً",         type: "مسلسل", art: "scales", bg: "radial-gradient(circle at top right, #6b4c2a, #14100b)", synopsis: "دراما اجتماعية حادة تتابع مواجهة مباشرة لكشف التجاوزات ومحاسبة أصحاب النفوذ." },
+      { id: 6,  title: "ذا راوند أب",           type: "فيلم",   art: "badge",  bg: "radial-gradient(circle at top right, #8c3b19, #150d09)", synopsis: "أكشن وتحقيق سريع الإيقاع يلاحق فيه محقق صلب شبكة جريمة عابرة للحدود." },
+      { id: 7,  title: "Prison Break",          type: "مسلسل", art: "bars",   bg: "radial-gradient(circle at top right, #2d4c5e, #0c1216)", synopsis: "مهندس إنشائي يضع خطة معقدة لدخول سجن شديد الحراسة لتهريب شقيقه البريء من الإعدام." },
+      { id: 8,  title: "لعبة الاختطاف",         type: "مسلسل", art: "radar",  bg: "radial-gradient(circle at top right, #5a2d6b, #120b15)", synopsis: "عملية اختطاف تنحرف عن مسارها وتتحول إلى لعبة أعصاب ومطاردات لا يمكن توقع نهايتها." },
+      { id: 9,  title: "Death Note",            type: "أنمي",   art: "book",   bg: "radial-gradient(circle at top right, #7a1218, #0c0c0d)", synopsis: "طالب عبقري يعثر على مذكرة خارقة تمنحه القدرة على إنهاء حياة أي شخص بمجرد كتابة اسمه وصورته في ذهنه." },
+      { id: 10, title: "الخطايا السبع المميتة", type: "أنمي",   art: "crest",  bg: "radial-gradient(circle at top right, #b85d19, #160e09)", synopsis: "مغامرة فانتازيا وقتال تجمع فرساناً أسطوريين متهمين بالخيانة لاستعادة المملكة." },
+      { id: 11, title: "صيد خارج الحلبة",       type: "مسلسل", art: "ring",   bg: "radial-gradient(circle at top right, #6e1f27, #140b0c)", synopsis: "ملاكمان شابان يدخلان عالم الإقراض غير القانوني لمساعدة محتاجين، فتشتعل حرب شوارع خطيرة." },
+      { id: 12, title: "الساحرة",               type: "فيلم",   art: "crown",  bg: "radial-gradient(circle at top right, #3a2e5c, #0e0c16)", synopsis: "فتاة تفقد ذاكرتها وتعيش في هدوء، قبل أن يوقظ ماضيها قدرات قتالية مرعبة." }
+    ];
+
+    let activeFilter = "الكل";
+    let query = "";
+    let activeModalId = null;
+
+    const loadSeen = () => {
+      try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")); }
+      catch { return new Set(); }
+    };
+    let seen = loadSeen();
+
+    const saveSeen = () => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...seen])); } catch {}
+    };
+
+    const toggleSeen = (id) => {
+      if (seen.has(id)) seen.delete(id);
+      else seen.add(id);
+      saveSeen();
+      render();
+      if (activeModalId === id) syncModal();
+    };
+
+    const gridEl = document.getElementById("grid");
+    const filtersEl = document.getElementById("filters");
+    const searchEl = document.getElementById("searchInput");
+    const progressText = document.getElementById("progressText");
+    const progressPct = document.getElementById("progressPct");
+    const progressBar = document.getElementById("progressBar");
+    const modal = document.getElementById("modal");
+
+    function renderFilters() {
+      const counts = {
+        "الكل": ITEMS.length,
+        "مسلسل": ITEMS.filter(i => i.type === "مسلسل").length,
+        "فيلم": ITEMS.filter(i => i.type === "فيلم").length,
+        "أنمي": ITEMS.filter(i => i.type === "أنمي").length,
+        "مشاهد": seen.size
+      };
+
+      filtersEl.innerHTML = "";
+      Object.entries(counts).forEach(([label, count]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (activeFilter === label ? " active" : "");
+        btn.textContent = `${label} (${count})`;
+        btn.onclick = () => { activeFilter = label; render(); };
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function renderProgress() {
+      const total = ITEMS.length;
+      const done = seen.size;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      progressText.textContent = `${done} من ${total} تمت مشاهدته`;
+      progressPct.textContent = `${pct}%`;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    function openModal(item) {
+      activeModalId = item.id;
+      document.getElementById("mBanner").style.setProperty("--poster-bg", item.bg);
+      document.getElementById("mArt").innerHTML = ART[item.art] || "";
+      document.getElementById("mTitle").textContent = item.title;
+      document.getElementById("mMeta").textContent = item.type;
+      document.getElementById("mSynopsis").textContent = item.synopsis;
+      syncModal();
+      modal.showModal();
+    }
+
+    function syncModal() {
+      const btn = document.getElementById("mWatch");
+      const isDone = seen.has(activeModalId);
+      btn.textContent = isDone ? "✓ تمت المشاهدة (إلغاء)" : "تحديد كمشاهد";
+      btn.className = "watch-btn" + (isDone ? " done" : "");
+      btn.onclick = () => toggleSeen(activeModalId);
+    }
+
+    function render() {
+      renderProgress();
+      renderFilters();
+
+      const q = query.trim().toLowerCase();
+      const filtered = ITEMS.filter(item => {
+        const matchType =
+          activeFilter === "الكل" ||
+          (activeFilter === "مشاهد" ? seen.has(item.id) : item.type === activeFilter);
+        const matchQuery = !q || item.title.toLowerCase().includes(q) || item.type.toLowerCase().includes(q);
+        return matchType && matchQuery;
+      });
+
+      gridEl.innerHTML = "";
+      filtered.forEach(item => {
+        const isDone = seen.has(item.id);
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const poster = document.createElement("div");
+        poster.className = "poster";
+        poster.style.setProperty("--poster-bg", item.bg);
+        poster.onclick = () => openModal(item);
+
+        poster.innerHTML = `
+          <div class="poster-top">
+            <span class="tag">#${String(item.id).padStart(2, "0")}</span>
+            <span class="tag">${item.type}</span>
+          </div>
+          <div class="art-layer">
+            ${ART[item.art] || ""}
+            <span class="title-art">${item.title}</span>
+          </div>
+        `;
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const title = document.createElement("h3");
+        title.className = "title";
+        title.textContent = item.title;
+        title.onclick = () => openModal(item);
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = "اضغط لعرض اللمحة";
+
+        const watchBtn = document.createElement("button");
+        watchBtn.type = "button";
+        watchBtn.className = "watch-btn" + (isDone ? " done" : "");
+        watchBtn.textContent = isDone ? "✓ تمت المشاهدة" : "تمت المشاهدة";
+        watchBtn.onclick = () => toggleSeen(item.id);
+
+        body.append(title, meta, watchBtn);
+        card.append(poster, body);
+        gridEl.appendChild(card);
+      });
+    }
+
+    searchEl.addEventListener("input", e => { query = e.target.value; render(); });
+    document.getElementById("mClose").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+
+    render();
+  </script>
+</body>
+</html>
