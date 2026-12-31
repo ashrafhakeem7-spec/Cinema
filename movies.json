@@ -1,0 +1,447 @@
+[
+  {
+    "id": 1,
+    "title": "The Last of Us",
+    "arTitle": "ذا لاست أوف أس",
+    "type": "مسلسل",
+    "art": "spore",
+    "tip": "تجاوز الحلقة 3 والحلقة 7 من الموسم الأول؛ غير مهمة.",
+    "synopsis": "رحلة بقاء قاسية عبر عالم مدمّر بعد جائحة فطرية، حيث يرافق مهرب فتاة مراهقة قد تحمل مفتاح النجاة.",
+    "parts": [
+      {
+        "key": "s1",
+        "label": "الموسم 1",
+        "sub": "2023",
+        "query": "The Last of Us Season 1 S01 مشاهدة مترجم"
+      },
+      {
+        "key": "s2",
+        "label": "الموسم 2",
+        "sub": "2025",
+        "query": "The Last of Us Season 2 S02 مشاهدة مترجم"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Alice in Borderland",
+    "arTitle": "أليس في أراضي الحدود",
+    "type": "مسلسل",
+    "art": "cards",
+    "synopsis": "شاب مهووس بالألعاب يجد نفسه وصديقيه في نسخة مهجورة من طوكيو تُجبرهم على خوض ألعاب بقاء دموية.",
+    "parts": [
+      {
+        "key": "s1",
+        "label": "الموسم 1",
+        "sub": "Season 1",
+        "query": "Alice in Borderland S01 Season 1"
+      },
+      {
+        "key": "s2",
+        "label": "الموسم 2",
+        "sub": "Season 2",
+        "query": "Alice in Borderland S02 Season 2"
+      },
+      {
+        "key": "s3",
+        "label": "الموسم 3",
+        "sub": "Season 3",
+        "query": "Alice in Borderland S03 Season 3"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Squid Game",
+    "arTitle": "لعبة الحبار",
+    "type": "مسلسل",
+    "art": "shapes",
+    "synopsis": "متسابقون مثقلون بالديون يقبلون دعوة غامضة للتنافس في ألعاب طفولة قاتلة مقابل جائزة مالية ضخمة.",
+    "parts": [
+      {
+        "key": "s1",
+        "label": "الموسم 1",
+        "sub": "Season 1",
+        "query": "Squid Game S01 Season 1"
+      },
+      {
+        "key": "s2",
+        "label": "الموسم 2",
+        "sub": "Season 2",
+        "query": "Squid Game S02 Season 2"
+      },
+      {
+        "key": "s3",
+        "label": "الموسم 3",
+        "sub": "Season 3",
+        "query": "Squid Game S03 Season 3"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Nine Puzzles",
+    "arTitle": "9 ألغاز",
+    "type": "مسلسل",
+    "art": "puzzle",
+    "synopsis": "تحقيق بوليسي مشوّق يتشابك فيه الغموض النفسي مع قطع أحجية تقود إلى حقيقة صادمة."
+  },
+  {
+    "id": 5,
+    "title": "Teach You a Lesson",
+    "arTitle": "سألقنكم درساً",
+    "type": "فيلم",
+    "art": "scales",
+    "synopsis": "عمل جديد يتابع معلماً صارماً يفرض الانضباط داخل المدارس ويواجه تجاوزات الطلاب والنظام التعليمي بحزم."
+  },
+  {
+    "id": 6,
+    "title": "The Roundup",
+    "arTitle": "ذا راوند أب",
+    "type": "فيلم",
+    "art": "badge",
+    "synopsis": "أكشن وتحقيق سريع الإيقاع يلاحق فيه محقق صلب شبكة جريمة عابرة للحدود.",
+    "parts": [
+      {
+        "key": "p2",
+        "label": "الجزء الثاني (2022)",
+        "sub": "The Roundup",
+        "query": "The Roundup 2022 movie"
+      },
+      {
+        "key": "p3",
+        "label": "الجزء الثالث (2023)",
+        "sub": "The Roundup: No Way Out",
+        "query": "The Roundup No Way Out 2023"
+      },
+      {
+        "key": "p4",
+        "label": "الجزء الرابع (2024)",
+        "sub": "The Roundup: Punishment",
+        "query": "The Roundup Punishment 2024"
+      },
+      {
+        "key": "p5",
+        "label": "الجزء الخامس (2027)",
+        "sub": "The Roundup 5 • لم يُعرض",
+        "query": "The Roundup 5 2027"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Prison Break",
+    "arTitle": "بريزون بريك",
+    "type": "مسلسل",
+    "art": "bars",
+    "synopsis": "مهندس إنشائي يضع خطة معقدة لدخول سجن شديد الحراسة لتهريب شقيقه البريء من الإعدام.",
+    "parts": [
+      {
+        "key": "s1",
+        "label": "S1",
+        "sub": "الموسم 1",
+        "query": "Prison Break S01"
+      },
+      {
+        "key": "s2",
+        "label": "S2",
+        "sub": "الموسم 2",
+        "query": "Prison Break S02"
+      },
+      {
+        "key": "s3",
+        "label": "S3",
+        "sub": "الموسم 3",
+        "query": "Prison Break S03"
+      },
+      {
+        "key": "s4",
+        "label": "S4",
+        "sub": "الموسم 4",
+        "query": "Prison Break S04"
+      },
+      {
+        "key": "s5",
+        "label": "S5",
+        "sub": "الموسم 5",
+        "query": "Prison Break S05"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Kidnap Game",
+    "arTitle": "لعبة الاختطاف",
+    "type": "مسلسل",
+    "art": "radar",
+    "synopsis": "دراما تشويق كورية تدور حول اختطافات وحسابات معقدة تتشابك فيها الشخصيات في لعبة بقاء خطيرة."
+  },
+  {
+    "id": 9,
+    "title": "Death Note",
+    "arTitle": "مذكرة الموت",
+    "type": "أنمي",
+    "art": "book",
+    "synopsis": "طالب عبقري يعثر على مذكرة خارقة تمنحه القدرة على إنهاء حياة أي شخص بمجرد كتابة اسمه وصورته في ذهنه."
+  },
+  {
+    "id": 10,
+    "title": "The Seven Deadly Sins",
+    "arTitle": "الخطايا السبع المميتة",
+    "type": "أنمي",
+    "art": "crest",
+    "synopsis": "مغامرة فانتازيا وقتال تجمع فرساناً أسطوريين متهمين بالخيانة لاستعادة المملكة.",
+    "parts": [
+      {
+        "key": "s1",
+        "label": "الموسم 1",
+        "sub": "S1",
+        "query": "The Seven Deadly Sins Season 1"
+      },
+      {
+        "key": "s2",
+        "label": "الموسم 2",
+        "sub": "S2",
+        "query": "The Seven Deadly Sins Season 2"
+      },
+      {
+        "key": "s3",
+        "label": "الموسم 3",
+        "sub": "S3",
+        "query": "The Seven Deadly Sins Season 3"
+      },
+      {
+        "key": "s4",
+        "label": "الموسم 4",
+        "sub": "S4",
+        "query": "The Seven Deadly Sins Season 4"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Bloodhounds",
+    "arTitle": "صيد خارج الحلبة",
+    "type": "مسلسل",
+    "art": "ring",
+    "synopsis": "ملاكمان شابان يدخلان عالم الإقراض غير القانوني لمساعدة محتاجين، فتشتعل حرب شوارع خطيرة.",
+    "parts": [
+      {
+        "key": "s1",
+        "label": "الموسم 1",
+        "sub": "2023",
+        "query": "Bloodhounds Season 1 2023"
+      },
+      {
+        "key": "s2",
+        "label": "الموسم 2",
+        "sub": "2026",
+        "query": "Bloodhounds Season 2 2026"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "The Witch: Part 1. The Subversion",
+    "arTitle": "الساحرة",
+    "type": "فيلم",
+    "art": "crown",
+    "synopsis": "فتاة تفقد ذاكرتها وتعيش في هدوء، قبل أن يوقظ ماضيها قدرات قتالية مرعبة.",
+    "parts": [
+      {
+        "key": "p1",
+        "label": "الجزء 1",
+        "sub": "The Subversion",
+        "query": "The Witch Part 1 The Subversion 2018"
+      },
+      {
+        "key": "p2",
+        "label": "الجزء 2",
+        "sub": "The Other One",
+        "query": "The Witch Part 2 The Other One 2022"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Colony",
+    "arTitle": "المستعمرة (2026)",
+    "type": "فيلم",
+    "art": "colony",
+    "synopsis": "إثارة ورعب كوري من إخراج يون سانغ-هو: يتحول مبنى خاضع للحجر الصحي إلى مصيدة بعد تفشّي فيروس متحوّل."
+  },
+  {
+    "id": 14,
+    "title": "The Gangster, the Cop, the Devil",
+    "arTitle": "العصابي والشرطي والشيطان",
+    "type": "فيلم",
+    "art": "gangster",
+    "synopsis": "أكشن وجريمة كوري يجمع بين زعيم عصابة ومحقّق عنيد في تحالف غير متوقع للإيقاع بقاتل متسلسل غامض."
+  },
+  {
+    "id": 15,
+    "title": "Twelve",
+    "arTitle": "تويلف",
+    "type": "مسلسل",
+    "art": "twelve",
+    "synopsis": "فانتازيا وأكشن كورية تدور حول اثني عشر حامياً يمتلكون قوى مستوحاة من الأبراج للدفاع عن العالم أمام قوى الشر."
+  },
+  {
+    "id": 16,
+    "title": "A Shop for Killers",
+    "arTitle": "متجر القتلة",
+    "type": "مسلسل",
+    "art": "killers",
+    "synopsis": "بعد وفاة عمها الغامض، تكتشف شابة أنه كان يدير متجراً سرياً للأسلحة فتصبح هدفاً لموجة من القتلة المحترفين.",
+    "parts": [
+      {
+        "key": "s1",
+        "label": "الموسم 1",
+        "sub": "2024",
+        "query": "A Shop for Killers Season 1 2024"
+      },
+      {
+        "key": "s2",
+        "label": "الموسم 2",
+        "sub": "2026",
+        "query": "A Shop for Killers Season 2 2026"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Mercy for None",
+    "arTitle": "بلا رحمة",
+    "type": "مسلسل",
+    "art": "mercy",
+    "synopsis": "دراما انتقام دموية تعود فيها شخصية سابقة من عالم العصابات لتصفية الحسابات بعد مقتل شقيقها."
+  },
+  {
+    "id": 18,
+    "title": "Hellbound",
+    "arTitle": "الجحيم",
+    "type": "مسلسل",
+    "art": "hellbound",
+    "synopsis": "ظواهر خارقة تصدر أحكاماً بإدانة البشر إلى الجحيم علناً، فتشتعل الفوضى وتتصاعد سطوة جماعة دينية متطرفة.",
+    "parts": [
+      {
+        "key": "s1",
+        "label": "الموسم 1",
+        "sub": "Season 1",
+        "query": "Hellbound Season 1"
+      },
+      {
+        "key": "s2",
+        "label": "الموسم 2",
+        "sub": "Season 2",
+        "query": "Hellbound Season 2"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Good Boy",
+    "arTitle": "الفتى الطيب",
+    "type": "مسلسل",
+    "art": "goodboy",
+    "synopsis": "أبطال سابقون في الملاكمة والألعاب الأولمبية ينضمون إلى وحدة شرطة خاصة لمحاربة الجريمة المنظمة."
+  },
+  {
+    "id": 20,
+    "title": "Night Has Come",
+    "arTitle": "حل الليل",
+    "type": "مسلسل",
+    "art": "night",
+    "synopsis": "طلاب مدرسة ثانوية يُجبرون خلال رحلة على خوض لعبة مافيا مميتة حقيقية يتناقص فيها العدد مع كل ليلة."
+  },
+  {
+    "id": 21,
+    "title": "The Wonderfools",
+    "arTitle": "ذا وندرفولز",
+    "type": "مسلسل",
+    "art": "wonderfools",
+    "synopsis": "مجموعة من الأشخاص العاديين يكتسبون قدرات خارقة غير متوقعة ويحاولون إنقاذ مدينتهم بأسلوب أكشن وكوميديا."
+  },
+  {
+    "id": 22,
+    "title": "Unstoppable",
+    "arTitle": "لا يمكن إيقافه",
+    "type": "فيلم",
+    "art": "unstoppable",
+    "synopsis": "أكشن كوري ببطولة دون لي؛ ينقلب عالم رجل هادئ رأساً على عقب بعد اختطاف زوجته."
+  },
+  {
+    "id": 23,
+    "title": "Doctor Strange in the Multiverse of Madness",
+    "arTitle": "دكتور سترينج 2",
+    "type": "فيلم",
+    "art": "strange",
+    "synopsis": "يفتح دكتور سترينج أبواب الأكوان المتعددة بعد تعويذة خطيرة، ليواجه تهديدات كونية وانعكاسات مظلمة لقوته."
+  },
+  {
+    "id": 24,
+    "title": "Spider-Man: Homecoming",
+    "arTitle": "سبايدرمان: العودة للوطن",
+    "type": "فيلم",
+    "art": "homecoming",
+    "synopsis": "بيتر باركر يحاول إثبات نفسه كبطل خارق تحت إشراف توني ستارك بينما يواجه تاجر أسلحة خطيراً في نيويورك."
+  },
+  {
+    "id": 25,
+    "title": "Jumanji (2017 & 2019)",
+    "arTitle": "جومانجي: الجزءان الأول والثاني",
+    "type": "فيلم",
+    "art": "jumanji",
+    "synopsis": "بوستر مدمج لفيلمي Welcome to the Jungle و The Next Level.",
+    "parts": [
+      {
+        "key": "2017",
+        "label": "جومانجي 2017",
+        "sub": "Welcome to the Jungle",
+        "query": "Jumanji Welcome to the Jungle 2017"
+      },
+      {
+        "key": "2019",
+        "label": "جومانجي 2019",
+        "sub": "The Next Level",
+        "query": "Jumanji The Next Level 2019"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Venom",
+    "arTitle": "فينوم",
+    "type": "فيلم",
+    "art": "venom",
+    "synopsis": "ثلاثية أكشن وخيال علمي: صحفي استقصائي يندمج جسده مع كائن فضائي تكافلي مظلم (Venom 2018، Let There Be Carnage 2021، وThe Last Dance 2024).",
+    "parts": [
+      {
+        "key": "p1",
+        "label": "الجزء 1 (2018)",
+        "sub": "Venom",
+        "query": "Venom 2018 movie"
+      },
+      {
+        "key": "p2",
+        "label": "الجزء 2 (2021)",
+        "sub": "Let There Be Carnage",
+        "query": "Venom Let There Be Carnage 2021"
+      },
+      {
+        "key": "p3",
+        "label": "الجزء 3 (2024)",
+        "sub": "The Last Dance",
+        "query": "Venom The Last Dance 2024"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Mantis",
+    "arTitle": "مانتيس",
+    "type": "فيلم",
+    "art": "killers",
+    "synopsis": "فيلم أكشن وإثارة كوري يدور حول قاتل مأجور محترف يعود إلى عالم القتلة ليجد نفسه وسط صراع محتدم على القمة."
+  }
+]
