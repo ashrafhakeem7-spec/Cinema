@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cinema Watchlist — Neon Line Art Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06080d;
+      --surface: #0c1118;
+      --surface-2: #131b26;
+      --text: #f6f3ec;
+      --muted: #a8b2c2;
+      --gold: #dfa85b;
+      --gold-bright: #f7d594;
+      --cyan: #6fd8ea;
+      --border: rgba(223, 168, 91, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Tajawal", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(103, 212, 232, 0.10) 0%, transparent 55%),
+        radial-gradient(circle at 85% 15%, rgba(212, 163, 89, 0.08) 0%, transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 14px 76px; }
+    header {
+      background: linear-gradient(165deg, rgba(16, 23, 33, 0.96), rgba(9, 13, 19, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(103, 212, 232, 0.12); color: var(--cyan);
+      border: 1px solid rgba(103, 212, 232, 0.35);
+    }
+    h1 { margin: 0; font-family: "Amiri", serif; font-size: 25px; font-weight: 700; color: var(--text); }
+    .sub { margin: 6px 0 14px; color: var(--muted); font-size: 13px; }
+    .progress-wrap { margin-bottom: 14px; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .bar { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .bar > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--cyan)); transition: width 0.25s ease; }
+    .controls { display: grid; gap: 10px; }
+    .search {
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 14px; outline: none;
+    }
+    .search:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(103, 212, 232, 0.14); }
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 8px 14px; border-radius: 999px; font-size: 12.5px; white-space: nowrap;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .chip.active {
+      background: #f3f6fa; border-color: #f3f6fa; color: #090d13; font-weight: 800;
+    }
+    .toolbar { display: grid; grid-template-columns: 1fr auto auto auto auto; gap: 8px; align-items: center; }
+    @media (max-width: 640px) { .toolbar { grid-template-columns: 1fr auto; } .done-sort-btn { grid-column: 1 / -1; } }
+    .select-sort {
+      width: 100%; padding: 9px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 13px; font-weight: 700; outline: none;
+    }
+    .random-btn, .done-sort-btn {
+      padding: 9px 14px; border-radius: 12px; white-space: nowrap;
+      border: 1px solid rgba(212, 163, 89, 0.45);
+      background: rgba(212, 163, 89, 0.14);
+      color: var(--gold-bright); font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .done-sort-btn {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+    @media (min-width: 980px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .card {
+      background: linear-gradient(180deg, #101720 0%, #0b1016 100%);
+      border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(103, 212, 232, 0.55); }
+    .poster {
+      position: relative; aspect-ratio: 4 / 4.4;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.04), rgba(7, 11, 16, 0.92) 78%);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 10px; cursor: pointer; overflow: hidden;
+      border-bottom: 1px solid rgba(148, 175, 204, 0.14);
+    }
+    .poster-top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .rank-num {
+      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 8px;
+      background: rgba(212, 163, 89, 0.14); color: var(--gold-bright);
+      border: 1px solid rgba(212, 163, 89, 0.35);
+    }
+    .warn-dot {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 8px;
+      background: rgba(212, 163, 89, 0.18); border: 1px solid rgba(212, 163, 89, 0.65);
+      color: var(--gold-bright); font-size: 12px; font-weight: 800;
+    }
+    .art-layer {
+      position: relative; z-index: 1; flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; text-align: center; padding: 4px;
+    }
+    .art-layer svg {
+      width: 78%; max-width: 148px; height: auto;
+      filter: drop-shadow(0 0 12px rgba(103, 212, 232, 0.14)) drop-shadow(0 0 10px rgba(212, 163, 89, 0.12));
+    }
+    .title-art { font-weight: 800; font-size: 15px; line-height: 1.25; color: var(--text); direction: ltr; }
+    .sub-ar { font-size: 11.5px; color: var(--gold-bright); opacity: 0.95; }
+    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .title-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .title-ar { margin: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .type-pill { font-size: 10px; color: var(--cyan); background: rgba(103, 212, 232, 0.1); border: 1px solid rgba(103, 212, 232, 0.25); padding: 2px 7px; border-radius: 999px; }
+    .tip-strip {
+      font-size: 11px; color: var(--gold-bright);
+      background: rgba(212, 163, 89, 0.12); border: 1px solid rgba(212, 163, 89, 0.35);
+      border-radius: 8px; padding: 5px 8px; text-align: center;
+    }
+    .meta { font-size: 11.5px; color: var(--muted); }
+    .card-progress { height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .card-progress > i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--cyan)); }
+    .move-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; }
+    .move-btn {
+      padding: 6px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .move-btn:disabled { opacity: 0.35; cursor: default; }
+    .watch-btn {
+      margin-top: auto; width: 100%; padding: 8px 10px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .watch-btn.done { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+    dialog {
+      width: min(540px, 94vw); border: 1px solid rgba(103, 212, 232, 0.35);
+      border-radius: 20px; padding: 0; background: linear-gradient(165deg, #111924, #090e14);
+      color: var(--text); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(5px); }
+    .modal-banner {
+      padding: 20px; background: radial-gradient(circle at 25% 50%, rgba(103, 212, 232, 0.12), rgba(9, 13, 19, 0.95));
+      border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 14px;
+    }
+    .modal-art svg { width: 82px; height: 82px; flex-shrink: 0; }
+    .modal-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; width: 100%; }
+    .close-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 6px 12px; cursor: pointer; }
+    .modal-body { padding: 18px 20px 20px; display: grid; gap: 14px; }
+    .synopsis { margin: 0; color: var(--muted); line-height: 1.75; font-size: 14px; }
+    .note-box {
+      border: 1px solid rgba(212, 163, 89, 0.45); background: rgba(212, 163, 89, 0.1);
+      border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--gold-bright); line-height: 1.6;
+    }
+    .note-input {
+      width: 100%; min-height: 64px; resize: vertical; padding: 10px 12px;
+      border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-family: inherit; font-size: 13px; outline: none;
+    }
+    .parts-box { border: 1px solid var(--border); background: rgba(7, 11, 16, 0.65); border-radius: 14px; padding: 12px; display: grid; gap: 10px; }
+    .parts-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+    .parts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+    .part-btn {
+      padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 700;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .part-btn small { font-size: 10px; color: var(--muted); font-weight: 500; }
+    .part-btn.done { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7; }
+    .part-btn.selected { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(103, 212, 232, 0.28); }
+    .part-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 6px; }
+    .part-lens {
+      font-size: 11px; padding: 2px 6px; border-radius: 999px;
+      background: var(--cyan); color: #071018; font-weight: 800; line-height: 1.1; flex-shrink: 0;
+    }
+    .modal-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 520px) { .modal-actions { grid-template-columns: 1fr; } }
+    .smart-btn, .copy-btn {
+      width: 100%; padding: 9px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .smart-btn {
+      border: 1px solid rgba(103, 212, 232, 0.45);
+      background: rgba(103, 212, 232, 0.14); color: var(--cyan);
+    }
+    .copy-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); }
+    .top-btn {
+      position: fixed; bottom: 18px; left: 18px; z-index: 900;
+      width: 42px; height: 42px; border-radius: 999px; border: 1px solid var(--cyan);
+      background: var(--surface-2); color: var(--cyan); font-size: 16px; font-weight: 800;
+      cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .top-btn.show { opacity: 1; pointer-events: auto; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+      opacity: 0; pointer-events: none; background: var(--surface-2);
+      color: var(--cyan); border: 1px solid rgba(103, 212, 232, 0.5);
+      padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      transition: all 0.2s ease; z-index: 999;
+    }
+
+    .poster-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 0; opacity: 0.92; transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .card:hover .poster-img { transform: scale(1.04); opacity: 1; }
+    .poster::after {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(6,8,13,0.72) 0%, rgba(6,8,13,0.12) 45%, rgba(6,8,13,0.88) 100%);
+    }
+    .poster-fallback {
+      position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 6px; text-align: center;
+    }
+    .modal-poster-img {
+      width: 78px; height: 112px; object-fit: cover; border-radius: 10px;
+      border: 1px solid rgba(223,168,91,0.45); flex-shrink: 0; box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="badge">NEON LINE EDITION</span>
+        <h1>قائمتي</h1>
+      </div>
+      <p class="sub">أرشيف بصري من 27 عملاً مع ترتيب يدوي واختيار عشوائي وعدسة بحث وملاحظات شخصية.</p>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressText">0 من 27 تمت مشاهدته</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="bar"><i id="progressBar"></i></div>
+      </div>
+      <div class="controls">
+        <input id="searchInput" class="search" type="search" placeholder="ابحث بالاسم الإنجليزي أو العربي أو النوع..." />
+        <div id="filters" class="filters"></div>
+        <div class="toolbar">
+          <select id="sortSelect" class="select-sort" aria-label="ترتيب القائمة">
+            <option value="manual">ترتيبي اليدوي</option>
+            <option value="default">الترتيب الأصلي</option>
+            <option value="unwatched">لم يُشاهد أولاً</option>
+            <option value="alpha">أبجدي (A–Z)</option>
+          </select>
+          <button id="doneSortBtn" class="done-sort-btn" type="button" hidden>✓ إنهاء الترتيب</button>
+          <button id="refreshPostersBtn" class="copy-btn" type="button" title="إعادة جلب البوسترات بالإنجليزية">🖼 تحديث الصور</button>
+          <button id="exportPostersBtn" class="copy-btn" type="button" title="نسخ روابط البوسترات الحالية">📋 نسخ الروابط</button>
+          <button id="randomBtn" class="random-btn" type="button">🎲 اختر لي</button>
+        </div>
+      </div>
+    </header>
+    <main id="grid" class="grid"></main>
+  </div>
+
+  <button id="topBtn" class="top-btn" type="button" title="العودة للأعلى">↑</button>
+
+  <dialog id="modal">
+    <div class="modal-banner" id="mBanner">
+      <div class="modal-art" id="mArt"></div>
+      <div class="modal-head">
+        <div>
+          <span class="badge" id="mMeta"></span>
+          <h2 id="mTitle" style="margin:8px 0 2px;font-family:'Tajawal',sans-serif;font-weight:800;font-size:21px;color:var(--text);direction:ltr;text-align:right;"></h2>
+          <div id="mArTitle" class="sub-ar"></div>
+        </div>
+        <button id="mClose" class="close-btn" type="button">إغلاق</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p id="mSynopsis" class="synopsis"></p>
+      <div id="mTip" class="note-box" hidden></div>
+      <div id="mParts" class="parts-box" hidden>
+        <div class="parts-head">
+          <span>تتبّع الأجزاء / المواسم</span>
+          <span id="mPartsCount">0/0</span>
+        </div>
+        <div id="mPartsGrid" class="parts-grid"></div>
+      </div>
+      <div>
+        <label for="mNote" class="meta" style="display:block;margin-bottom:6px;">ملاحظتك الشخصية</label>
+        <textarea id="mNote" class="note-input" placeholder="اكتب ملاحظة سريعة..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <a id="mSmartSearchAr" class="smart-btn" href="#" target="_blank" rel="noopener noreferrer">بحث عربي / سيما ↗</a>
+        <a id="mSmartSearchEn" class="smart-btn" href="#" target="_blank" rel="noopener noreferrer">بحث إنجليزي ↗</a>
+      </div>
+      <button id="mWatch" class="watch-btn" type="button"></button>
+      <button id="mReroll" class="copy-btn" type="button" hidden>↻ غيّر الاقتراح العشوائي</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "cinema_watchlist_seen_v2";
+    const ORDER_KEY = "cinema_watchlist_order_v1";
+    const NOTES_KEY = "cinema_watchlist_notes_v1";
+
+    /* رموز خطية نيون (Neon Line Art) معبرة ودقيقة لكل عمل */
+    const ART = {
+      spore: `<svg viewBox="0 0 180 180" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <linearGradient id="fungusGlow" x1="20%" y1="15%" x2="85%" y2="95%">
+            <stop offset="0%" stop-color="#ffd09b"/>
+            <stop offset="48%" stop-color="#f39d5b"/>
+            <stop offset="100%" stop-color="#cf733b"/>
+          </linearGradient>
+          <filter id="sporeBlur" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2.2" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <g filter="url(#sporeBlur)" stroke="url(#fungusGlow)">
+          <!-- Mycelium roots -->
+          <path d="M90 124c-6 12-18 22-31 32M90 124c-1 14-3 24-7 35M90 124c5 12 13 22 25 32M90 124c11 9 22 17 34 24M74 137c-7 4-15 8-22 10M106 136c7 4 15 7 22 9M83 145c-3 6-6 10-9 13M98 145c4 5 8 9 13 12" stroke-width="2.4"/>
+          <!-- Central cluster stems -->
+          <path d="M90 124c-2-24-4-46-2-68" stroke-width="3.2"/>
+          <path d="M89 102c-16-10-28-24-33-42" stroke-width="2.8"/>
+          <path d="M90 96c16-12 28-26 35-44" stroke-width="2.8"/>
+          <path d="M77 116c-18 2-32-3-43-14" stroke-width="2.6"/>
+          <path d="M103 115c17 1 30-5 40-17" stroke-width="2.5"/>
+          <!-- Main tall mushroom cap -->
+          <path d="M62 56c3-19 15-30 26-30s23 11 26 30c-10-5-18-6-26-6s-16 1-26 6z" stroke-width="2.8"/>
+          <path d="M75 34c2 6 3 12 2 18M88 28v22M101 34c-2 6-2 12-1 18" stroke-width="1.4" opacity="0.85"/>
+          <!-- Left curved mushroom -->
+          <path d="M35 62c2-13 10-20 20-20s18 7 20 20c-8-4-14-5-20-5s-12 1-20 5z" stroke-width="2.5"/>
+          <path d="M55 57c-1 12 0 22 3 32" stroke-width="2.4"/>
+          <!-- Right curved mushroom -->
+          <path d="M107 52c2-13 10-20 19-20s17 7 19 20c-7-4-13-5-19-5s-12 1-19 5z" stroke-width="2.5"/>
+          <path d="M126 47c-1 14-3 26-7 38" stroke-width="2.3"/>
+          <!-- Lower side caps -->
+          <path d="M24 98c2-10 8-15 16-15s14 5 16 15c-6-3-11-4-16-4s-10 1-16 4z" stroke-width="2.2"/>
+          <path d="M127 94c2-9 7-14 14-14s12 5 14 14c-5-3-9-3-14-3s-9 0-14 3z" stroke-width="2.1"/>
+          <!-- Tiny spore dots -->
+          <circle cx="52" cy="24" r="2.6" fill="#ffd09b"/><circle cx="72" cy="15" r="2" fill="#ffd09b"/><circle cx="114" cy="16" r="2.4" fill="#ffd09b"/><circle cx="142" cy="28" r="2.2" fill="#f39d5b"/><circle cx="30" cy="42" r="2" fill="#f39d5b"/><circle cx="154" cy="64" r="2.2" fill="#ffd09b"/><circle cx="74" cy="76" r="1.9" fill="#ffd09b"/><circle cx="106" cy="74" r="1.9" fill="#ffd09b"/>
+        </g>
+      </svg>`,
+      cards: `<svg viewBox="0 0 160 160" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="30" width="58" height="88" rx="9" transform="rotate(-14 59 74)" stroke="#67d4e8" stroke-width="2.4"/><rect x="38" y="38" width="42" height="72" rx="5" transform="rotate(-14 59 74)" stroke="#67d4e8" stroke-width="1.1" opacity="0.55"/><rect x="72" y="38" width="58" height="88" rx="9" transform="rotate(14 101 82)" stroke="#f2c97d" stroke-width="2.4"/><path d="M54 54l7 11H47l7-11z" stroke="#67d4e8" stroke-width="2"/><path d="M104 82l9 11-9 11-9-11 9-11z" stroke="#f2c97d" stroke-width="2"/><circle cx="56" cy="88" r="7" stroke="#f2c97d" stroke-width="1.8"/></svg>`,
+      shapes: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="70" r="50" stroke="#67d4e8" stroke-width="1.6" stroke-dasharray="5 5"/><circle cx="46" cy="56" r="14" stroke="#f2c97d" stroke-width="2.8"/><polygon points="96,40 114,70 78,70" stroke="#67d4e8" stroke-width="2.8"/><rect x="52" y="84" width="36" height="28" rx="4" stroke="#f2c97d" stroke-width="2.8"/></svg>`,
+      puzzle: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M36 36h26a9 9 0 0 1 18 0h24v24a9 9 0 0 0 0 18v26H80a9 9 0 0 1-18 0H36V78a9 9 0 0 0 0-18V36z" stroke="#67d4e8" stroke-width="2.6"/><text x="70" y="83" text-anchor="middle" fill="#f2c97d" font-size="32" font-weight="800">9</text></svg>`,
+      scales: `<svg viewBox="0 0 160 160" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M80 28v96M46 58h68M46 58l-13 28h26l-13-28zm68 0l-13 28h26l-13-28zM52 124h56" stroke="#f2c97d" stroke-width="2.6"/><circle cx="80" cy="24" r="5" stroke="#67d4e8" stroke-width="2.2"/><path d="M35 86c0 8 22 8 22 0M103 86c0 8 22 8 22 0" stroke="#67d4e8" stroke-width="1.8"/></svg>`,
+      badge: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="70,18 114,40 105,94 70,122 35,94 26,40" stroke="#f2c97d" stroke-width="2.6"/><circle cx="70" cy="68" r="16" stroke="#67d4e8" stroke-width="2.4"/><path d="M59 68h22M70 57v22" stroke="#f2c97d" stroke-width="2.4"/></svg>`,
+      bars: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="24" width="84" height="92" rx="10" stroke="#67d4e8" stroke-width="2.5"/><path d="M50 24v92M70 24v92M90 24v92" stroke="#f2c97d" stroke-width="2.5"/><path d="M28 62h84" stroke="#67d4e8" stroke-width="2" stroke-dasharray="4 4"/></svg>`,
+      radar: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="70" r="48" stroke="#67d4e8" stroke-width="2" stroke-dasharray="6 5"/><circle cx="70" cy="70" r="28" stroke="#f2c97d" stroke-width="2.2"/><path d="M70 70l34-34" stroke="#67d4e8" stroke-width="2.8"/><circle cx="104" cy="36" r="5" stroke="#f2c97d" stroke-width="2.2"/></svg>`,
+      book: `<svg viewBox="0 0 160 160" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="24" width="84" height="112" rx="8" stroke="#f2c97d" stroke-width="2.5"/><path d="M58 24v112M72 52h34M72 70h28M72 88h32" stroke="#67d4e8" stroke-width="2"/><circle cx="89" cy="112" r="9" stroke="#f2c97d" stroke-width="2"/><path d="M86 112l2 2 5-5" stroke="#67d4e8" stroke-width="1.8"/></svg>`,
+      crest: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M70 20l38 22-8 52-30 28-30-28-8-52 38-22z" stroke="#f2c97d" stroke-width="2.6"/><path d="M52 62l18 12 18-12M70 74v26" stroke="#67d4e8" stroke-width="2.5"/></svg>`,
+      ring: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="54" cy="70" r="22" stroke="#f2c97d" stroke-width="2.6"/><circle cx="86" cy="70" r="22" stroke="#67d4e8" stroke-width="2.6"/><path d="M68 56l4 14-4 14" stroke="#f2c97d" stroke-width="2"/></svg>`,
+      crown: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M26 100l14-50 30 28 30-28 14 50H26z" stroke="#f2c97d" stroke-width="2.6"/><circle cx="70" cy="36" r="4.5" stroke="#67d4e8" stroke-width="2.2"/><path d="M36 110h68" stroke="#67d4e8" stroke-width="2.4"/></svg>`,
+      colony: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="70" r="46" stroke="#67d4e8" stroke-width="2.2"/><circle cx="70" cy="70" r="18" stroke="#f2c97d" stroke-width="2.5"/><path d="M70 24v28M70 88v28M24 70h28M88 70h28" stroke="#f2c97d" stroke-width="2.4"/></svg>`,
+      gangster: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M32 54h76M44 54l9-24h34l9 24" stroke="#f2c97d" stroke-width="2.6"/><rect x="28" y="64" width="36" height="22" rx="6" stroke="#67d4e8" stroke-width="2.4"/><rect x="76" y="64" width="36" height="22" rx="6" stroke="#67d4e8" stroke-width="2.4"/><path d="M64 74h12" stroke="#f2c97d" stroke-width="2.4"/></svg>`,
+      twelve: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="70" r="46" stroke="#f2c97d" stroke-width="2.4"/><path d="M70 24v10M70 106v10M24 70h10M106 70h10" stroke="#67d4e8" stroke-width="2.4"/><text x="70" y="80" text-anchor="middle" fill="#67d4e8" font-size="28" font-weight="800">12</text></svg>`,
+      killers: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M30 110L106 34" stroke="#f2c97d" stroke-width="2.8"/><path d="M110 30l-24 5 19 19 5-24z" stroke="#67d4e8" stroke-width="2.4"/><circle cx="56" cy="88" r="14" stroke="#67d4e8" stroke-width="2.2"/></svg>`,
+      mercy: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="70" r="44" stroke="#67d4e8" stroke-width="2" stroke-dasharray="6 4"/><path d="M38 102L102 38M44 44l52 52" stroke="#f2c97d" stroke-width="2.8"/></svg>`,
+      hellbound: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M42 114c6-24 16-36 28-36s22 12 28 36H42z" stroke="#67d4e8" stroke-width="2.5"/><path d="M54 66c6-18 12-30 16-38 4 8 10 20 16 38" stroke="#f2c97d" stroke-width="2.6"/></svg>`,
+      goodboy: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="38" width="80" height="64" rx="20" stroke="#f2c97d" stroke-width="2.6"/><path d="M48 70h44" stroke="#67d4e8" stroke-width="2.8"/><circle cx="58" cy="56" r="3.5" stroke="#f2c97d" stroke-width="2"/><circle cx="82" cy="56" r="3.5" stroke="#f2c97d" stroke-width="2"/></svg>`,
+      night: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M92 28a44 44 0 1 0 20 82 38 38 0 1 1-20-82z" stroke="#f2c97d" stroke-width="2.6"/><circle cx="106" cy="44" r="4" stroke="#67d4e8" stroke-width="2"/></svg>`,
+      wonderfools: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M70 114V38M46 62l24-26 24 26" stroke="#f2c97d" stroke-width="2.6"/><circle cx="40" cy="42" r="7" stroke="#67d4e8" stroke-width="2.2"/><circle cx="100" cy="42" r="7" stroke="#67d4e8" stroke-width="2.2"/></svg>`,
+      unstoppable: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="70" r="46" stroke="#f2c97d" stroke-width="2.8"/><path d="M38 102L102 38M80 38h22v22" stroke="#67d4e8" stroke-width="2.8"/></svg>`,
+      strange: `<svg viewBox="0 0 160 160" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="80" cy="80" r="54" stroke="#67d4e8" stroke-width="2.2"/><circle cx="80" cy="80" r="40" stroke="#f2c97d" stroke-width="1.2" stroke-dasharray="4 5"/><polygon points="80,26 110,80 80,134 50,80" stroke="#f2c97d" stroke-width="2.5"/><polygon points="80,44 98,80 80,116 62,80" stroke="#67d4e8" stroke-width="1.5"/><circle cx="80" cy="80" r="11" stroke="#67d4e8" stroke-width="2.4"/></svg>`,
+      homecoming: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="70" r="46" stroke="#67d4e8" stroke-width="2.5"/><path d="M70 24v92M24 70h92M38 38l64 64M102 38L38 102" stroke="#f2c97d" stroke-width="1.8"/><circle cx="70" cy="70" r="16" stroke="#f2c97d" stroke-width="2.6"/></svg>`,
+      jumanji: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="28" width="92" height="84" rx="14" stroke="#67d4e8" stroke-width="2.5"/><path d="M42 90c12-26 20-40 28-50 8 10 16 24 28 50" stroke="#f2c97d" stroke-width="2.8"/><text x="70" y="106" text-anchor="middle" fill="#67d4e8" font-size="11" font-weight="700">2017 • 2019</text></svg>`,
+      venom: `<svg viewBox="0 0 140 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M70 22c26 0 42 19 42 44 0 28-18 47-42 54-24-7-42-26-42-54 0-25 16-44 42-44z" stroke="#f2c97d" stroke-width="2.6"/><path d="M38 64c8-10 20-10 24 2-4 10-16 14-24-2zM102 64c-8-10-20-10-24 2 4 10 16 14 24-2z" stroke="#67d4e8" stroke-width="2.2"/><path d="M48 92l8 14 8-13 6 15 6-15 8 13 8-14" stroke="#67d4e8" stroke-width="2.2"/></svg>`
+    };
+
+    const ITEMS = [
+      { id: 1, title: "The Last of Us", arTitle: "ذا لاست أوف أس", type: "مسلسل", art: "spore", tip: "تجاوز الحلقة 3 والحلقة 7 من الموسم الأول؛ غير مهمة.", synopsis: "رحلة بقاء قاسية عبر عالم مدمّر بعد جائحة فطرية، حيث يرافق مهرب فتاة مراهقة قد تحمل مفتاح النجاة.", parts: [
+        { key: "s1", label: "الموسم 1", sub: "2023", query: "The Last of Us Season 1 S01 مشاهدة مترجم" },
+        { key: "s2", label: "الموسم 2", sub: "2025", query: "The Last of Us Season 2 S02 مشاهدة مترجم" }
+      ]},
+      { id: 2, title: "Alice in Borderland", arTitle: "أليس في أراضي الحدود", type: "مسلسل", art: "cards", synopsis: "شاب مهووس بالألعاب يجد نفسه وصديقيه في نسخة مهجورة من طوكيو تُجبرهم على خوض ألعاب بقاء دموية.", parts: [
+        { key: "s1", label: "الموسم 1", sub: "Season 1", query: "Alice in Borderland S01 Season 1" },
+        { key: "s2", label: "الموسم 2", sub: "Season 2", query: "Alice in Borderland S02 Season 2" },
+        { key: "s3", label: "الموسم 3", sub: "Season 3", query: "Alice in Borderland S03 Season 3" }
+      ]},
+      { id: 3, title: "Squid Game", arTitle: "لعبة الحبار", type: "مسلسل", art: "shapes", synopsis: "متسابقون مثقلون بالديون يقبلون دعوة غامضة للتنافس في ألعاب طفولة قاتلة مقابل جائزة مالية ضخمة.", parts: [
+        { key: "s1", label: "الموسم 1", sub: "Season 1", query: "Squid Game S01 Season 1" },
+        { key: "s2", label: "الموسم 2", sub: "Season 2", query: "Squid Game S02 Season 2" },
+        { key: "s3", label: "الموسم 3", sub: "Season 3", query: "Squid Game S03 Season 3" }
+      ]},
+      { id: 4, title: "Nine Puzzles", arTitle: "9 ألغاز", type: "مسلسل", art: "puzzle", synopsis: "تحقيق بوليسي مشوّق يتشابك فيه الغموض النفسي مع قطع أحجية تقود إلى حقيقة صادمة." },
+      { id: 5, title: "Teach You a Lesson", arTitle: "سألقنكم درساً", type: "فيلم", art: "scales", synopsis: "عمل جديد يتابع معلماً صارماً يفرض الانضباط داخل المدارس ويواجه تجاوزات الطلاب والنظام التعليمي بحزم." },
+      { id: 6, title: "The Roundup", arTitle: "ذا راوند أب", type: "فيلم", art: "badge", synopsis: "أكشن وتحقيق سريع الإيقاع يلاحق فيه محقق صلب شبكة جريمة عابرة للحدود.", parts: [
+        { key: "p2", label: "الجزء الثاني (2022)", sub: "The Roundup", query: "The Roundup 2022 movie" },
+        { key: "p3", label: "الجزء الثالث (2023)", sub: "The Roundup: No Way Out", query: "The Roundup No Way Out 2023" },
+        { key: "p4", label: "الجزء الرابع (2024)", sub: "The Roundup: Punishment", query: "The Roundup Punishment 2024" },
+        { key: "p5", label: "الجزء الخامس (2027)", sub: "The Roundup 5 • لم يُعرض", query: "The Roundup 5 2027" }
+      ]},
+      { id: 7, title: "Prison Break", arTitle: "بريزون بريك", type: "مسلسل", art: "bars", synopsis: "مهندس إنشائي يضع خطة معقدة لدخول سجن شديد الحراسة لتهريب شقيقه البريء من الإعدام.", parts: [
+        { key: "s1", label: "S1", sub: "الموسم 1", query: "Prison Break S01" },
+        { key: "s2", label: "S2", sub: "الموسم 2", query: "Prison Break S02" },
+        { key: "s3", label: "S3", sub: "الموسم 3", query: "Prison Break S03" },
+        { key: "s4", label: "S4", sub: "الموسم 4", query: "Prison Break S04" },
+        { key: "s5", label: "S5", sub: "الموسم 5", query: "Prison Break S05" }
+      ]},
+      { id: 8, title: "Kidnap Game", arTitle: "لعبة الاختطاف", type: "مسلسل", art: "radar", synopsis: "دراما تشويق كورية تدور حول اختطافات وحسابات معقدة تتشابك فيها الشخصيات في لعبة بقاء خطيرة." },
+      { id: 9, title: "Death Note", arTitle: "مذكرة الموت", type: "أنمي", art: "book", synopsis: "طالب عبقري يعثر على مذكرة خارقة تمنحه القدرة على إنهاء حياة أي شخص بمجرد كتابة اسمه وصورته في ذهنه." },
+      { id: 10, title: "The Seven Deadly Sins", arTitle: "الخطايا السبع المميتة", type: "أنمي", art: "crest", synopsis: "مغامرة فانتازيا وقتال تجمع فرساناً أسطوريين متهمين بالخيانة لاستعادة المملكة.", parts: [
+        { key: "s1", label: "الموسم 1", sub: "S1", query: "The Seven Deadly Sins Season 1" },
+        { key: "s2", label: "الموسم 2", sub: "S2", query: "The Seven Deadly Sins Season 2" },
+        { key: "s3", label: "الموسم 3", sub: "S3", query: "The Seven Deadly Sins Season 3" },
+        { key: "s4", label: "الموسم 4", sub: "S4", query: "The Seven Deadly Sins Season 4" }
+      ]},
+      { id: 11, title: "Bloodhounds", arTitle: "صيد خارج الحلبة", type: "مسلسل", art: "ring", synopsis: "ملاكمان شابان يدخلان عالم الإقراض غير القانوني لمساعدة محتاجين، فتشتعل حرب شوارع خطيرة.", parts: [
+        { key: "s1", label: "الموسم 1", sub: "2023", query: "Bloodhounds Season 1 2023" },
+        { key: "s2", label: "الموسم 2", sub: "2026", query: "Bloodhounds Season 2 2026" }
+      ]},
+      { id: 12, title: "The Witch: Part 1. The Subversion", arTitle: "الساحرة", type: "فيلم", art: "crown", synopsis: "فتاة تفقد ذاكرتها وتعيش في هدوء، قبل أن يوقظ ماضيها قدرات قتالية مرعبة.", parts: [
+        { key: "p1", label: "الجزء 1", sub: "The Subversion", query: "The Witch Part 1 The Subversion 2018" },
+        { key: "p2", label: "الجزء 2", sub: "The Other One", query: "The Witch Part 2 The Other One 2022" }
+      ]},
+      { id: 13, title: "Colony", arTitle: "المستعمرة (2026)", type: "فيلم", art: "colony", synopsis: "إثارة ورعب كوري من إخراج يون سانغ-هو: يتحول مبنى خاضع للحجر الصحي إلى مصيدة بعد تفشّي فيروس متحوّل." },
+      { id: 14, title: "The Gangster, the Cop, the Devil", arTitle: "العصابي والشرطي والشيطان", type: "فيلم", art: "gangster", synopsis: "أكشن وجريمة كوري يجمع بين زعيم عصابة ومحقّق عنيد في تحالف غير متوقع للإيقاع بقاتل متسلسل غامض." },
+      { id: 15, title: "Twelve", arTitle: "تويلف", type: "مسلسل", art: "twelve", synopsis: "فانتازيا وأكشن كورية تدور حول اثني عشر حامياً يمتلكون قوى مستوحاة من الأبراج للدفاع عن العالم أمام قوى الشر." },
+      { id: 16, title: "A Shop for Killers", arTitle: "متجر القتلة", type: "مسلسل", art: "killers", synopsis: "بعد وفاة عمها الغامض، تكتشف شابة أنه كان يدير متجراً سرياً للأسلحة فتصبح هدفاً لموجة من القتلة المحترفين.", parts: [
+        { key: "s1", label: "الموسم 1", sub: "2024", query: "A Shop for Killers Season 1 2024" },
+        { key: "s2", label: "الموسم 2", sub: "2026", query: "A Shop for Killers Season 2 2026" }
+      ]},
+      { id: 17, title: "Mercy for None", arTitle: "بلا رحمة", type: "مسلسل", art: "mercy", synopsis: "دراما انتقام دموية تعود فيها شخصية سابقة من عالم العصابات لتصفية الحسابات بعد مقتل شقيقها." },
+      { id: 18, title: "Hellbound", arTitle: "الجحيم", type: "مسلسل", art: "hellbound", synopsis: "ظواهر خارقة تصدر أحكاماً بإدانة البشر إلى الجحيم علناً، فتشتعل الفوضى وتتصاعد سطوة جماعة دينية متطرفة.", parts: [
+        { key: "s1", label: "الموسم 1", sub: "Season 1", query: "Hellbound Season 1" },
+        { key: "s2", label: "الموسم 2", sub: "Season 2", query: "Hellbound Season 2" }
+      ]},
+      { id: 19, title: "Good Boy", arTitle: "الفتى الطيب", type: "مسلسل", art: "goodboy", synopsis: "أبطال سابقون في الملاكمة والألعاب الأولمبية ينضمون إلى وحدة شرطة خاصة لمحاربة الجريمة المنظمة." },
+      { id: 20, title: "Night Has Come", arTitle: "حل الليل", type: "مسلسل", art: "night", synopsis: "طلاب مدرسة ثانوية يُجبرون خلال رحلة على خوض لعبة مافيا مميتة حقيقية يتناقص فيها العدد مع كل ليلة." },
+      { id: 21, title: "The Wonderfools", arTitle: "ذا وندرفولز", type: "مسلسل", art: "wonderfools", synopsis: "مجموعة من الأشخاص العاديين يكتسبون قدرات خارقة غير متوقعة ويحاولون إنقاذ مدينتهم بأسلوب أكشن وكوميديا." },
+      { id: 22, title: "Unstoppable", arTitle: "لا يمكن إيقافه", type: "فيلم", art: "unstoppable", synopsis: "أكشن كوري ببطولة دون لي؛ ينقلب عالم رجل هادئ رأساً على عقب بعد اختطاف زوجته." },
+      { id: 23, title: "Doctor Strange in the Multiverse of Madness", arTitle: "دكتور سترينج 2", type: "فيلم", art: "strange", synopsis: "يفتح دكتور سترينج أبواب الأكوان المتعددة بعد تعويذة خطيرة، ليواجه تهديدات كونية وانعكاسات مظلمة لقوته." },
+      { id: 24, title: "Spider-Man: Homecoming", arTitle: "سبايدرمان: العودة للوطن", type: "فيلم", art: "homecoming", synopsis: "بيتر باركر يحاول إثبات نفسه كبطل خارق تحت إشراف توني ستارك بينما يواجه تاجر أسلحة خطيراً في نيويورك." },
+      { id: 25, title: "Jumanji (2017 & 2019)", arTitle: "جومانجي: الجزءان الأول والثاني", type: "فيلم", art: "jumanji", synopsis: "بوستر مدمج لفيلمي Welcome to the Jungle و The Next Level.", parts: [
+        { key: "2017", label: "جومانجي 2017", sub: "Welcome to the Jungle", query: "Jumanji Welcome to the Jungle 2017" },
+        { key: "2019", label: "جومانجي 2019", sub: "The Next Level", query: "Jumanji The Next Level 2019" }
+      ]},
+      { id: 26, title: "Venom", arTitle: "فينوم", type: "فيلم", art: "venom", synopsis: "ثلاثية أكشن وخيال علمي: صحفي استقصائي يندمج جسده مع كائن فضائي تكافلي مظلم (Venom 2018، Let There Be Carnage 2021، وThe Last Dance 2024).", parts: [
+        { key: "p1", label: "الجزء 1 (2018)", sub: "Venom", query: "Venom 2018 movie" },
+        { key: "p2", label: "الجزء 2 (2021)", sub: "Let There Be Carnage", query: "Venom Let There Be Carnage 2021" },
+        { key: "p3", label: "الجزء 3 (2024)", sub: "The Last Dance", query: "Venom The Last Dance 2024" }
+      ]},
+      { id: 27, title: "Mantis", arTitle: "مانتيس", type: "فيلم", art: "killers", synopsis: "فيلم أكشن وإثارة كوري يدور حول قاتل مأجور محترف يعود إلى عالم القتلة ليجد نفسه وسط صراع محتدم على القمة." }
+    ];
+
+    let activeFilter = "الكل";
+    let sortMode = "manual";
+    let manualEditing = false;
+    let randomMode = false;
+    let randomHistory = [];
+    let query = "";
+    let activeModalId = null;
+    let activePartKey = null;
+
+    const loadJson = (key, fallback) => {
+      try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; }
+    };
+    let seen = loadJson(STORAGE_KEY, {});
+    if (Array.isArray(seen)) {
+      const obj = {}; seen.forEach(id => { obj[String(id)] = true; }); seen = obj;
+    }
+    let notes = loadJson(NOTES_KEY, {});
+    let manualOrder = loadJson(ORDER_KEY, ITEMS.map(i => i.id));
+    const allIds = ITEMS.map(i => i.id);
+    manualOrder = [...manualOrder.filter(id => allIds.includes(id)), ...allIds.filter(id => !manualOrder.includes(id))];
+
+    const saveSeen = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(seen));
+    const saveOrder = () => localStorage.setItem(ORDER_KEY, JSON.stringify(manualOrder));
+    const saveNotes = () => localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+
+    const getItemStatus = (item) => {
+      if (Array.isArray(item.parts) && item.parts.length) {
+        const done = item.parts.filter(p => Boolean(seen[`${item.id}:${p.key}`])).length;
+        return { done, total: item.parts.length, complete: done === item.parts.length, partial: done > 0 && done < item.parts.length };
+      }
+      const done = Boolean(seen[String(item.id)]) ? 1 : 0;
+      return { done, total: 1, complete: done === 1, partial: false };
+    };
+    const getTotalDoneCount = () => ITEMS.filter(i => getItemStatus(i).complete).length;
+    const getUnwatchedCount = () => ITEMS.filter(i => !getItemStatus(i).complete).length;
+
+    const showToast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 1800);
+    };
+
+    const copyText = async (text) => {
+      try { await navigator.clipboard.writeText(text); showToast(`تم نسخ: ${text}`); }
+      catch { showToast("تعذّر النسخ التلقائي"); }
+    };
+
+    const toggleSeen = (id, partKey = null) => {
+      const item = ITEMS.find(i => i.id === id);
+      if (!item) return;
+      if (partKey) {
+        const k = `${id}:${partKey}`;
+        seen[k] ? delete seen[k] : (seen[k] = true);
+      } else if (Array.isArray(item.parts) && item.parts.length) {
+        const st = getItemStatus(item);
+        item.parts.forEach(p => st.complete ? delete seen[`${id}:${p.key}`] : (seen[`${id}:${p.key}`] = true));
+      } else {
+        const k = String(id);
+        seen[k] ? delete seen[k] : (seen[k] = true);
+      }
+      saveSeen(); render();
+      if (activeModalId === id) syncModal();
+    };
+
+    const moveManual = (id, delta) => {
+      const idx = manualOrder.indexOf(id);
+      const next = idx + delta;
+      if (idx < 0 || next < 0 || next >= manualOrder.length) return;
+      [manualOrder[idx], manualOrder[next]] = [manualOrder[next], manualOrder[idx]];
+      saveOrder(); render();
+    };
+
+    const moveToTop = (id) => {
+      const idx = manualOrder.indexOf(id);
+      if (idx <= 0) return;
+      manualOrder.splice(idx, 1);
+      manualOrder.unshift(id);
+      saveOrder(); render();
+      showToast("تم النقل للأعلى");
+    };
+
+    const gridEl = document.getElementById("grid");
+    const filtersEl = document.getElementById("filters");
+    const searchEl = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const doneSortBtn = document.getElementById("doneSortBtn");
+    const modal = document.getElementById("modal");
+    const rerollBtn = document.getElementById("mReroll");
+
+    function renderFilters() {
+      const counts = {
+        "الكل": ITEMS.length,
+        "فيلم": ITEMS.filter(i => i.type === "فيلم").length,
+        "مسلسل": ITEMS.filter(i => i.type === "مسلسل").length,
+        "أنمي": ITEMS.filter(i => i.type === "أنمي").length,
+        "لم يُشاهد": getUnwatchedCount(),
+        "مشاهد": getTotalDoneCount()
+      };
+      filtersEl.innerHTML = "";
+      Object.entries(counts).forEach(([label, count]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (activeFilter === label ? " active" : "");
+        btn.textContent = `${label} (${count})`;
+        btn.onclick = () => { activeFilter = label; render(); };
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function getOrderedItems() {
+      const q = query.trim().toLowerCase();
+      let list = ITEMS.filter(item => {
+        const st = getItemStatus(item);
+        if (activeFilter === "لم يُشاهد" && st.complete) return false;
+        if (activeFilter === "مشاهد" && !st.complete) return false;
+        if (["مسلسل", "فيلم", "أنمي"].includes(activeFilter) && item.type !== activeFilter) return false;
+        if (!q) return true;
+        return item.title.toLowerCase().includes(q) || item.arTitle.toLowerCase().includes(q) || item.type.toLowerCase().includes(q);
+      });
+      if (sortMode === "manual") {
+        list.sort((a, b) => manualOrder.indexOf(a.id) - manualOrder.indexOf(b.id));
+      } else if (sortMode === "unwatched") {
+        list.sort((a, b) => Number(getItemStatus(a).complete) - Number(getItemStatus(b).complete));
+      } else if (sortMode === "alpha") {
+        list.sort((a, b) => a.title.localeCompare(b.title));
+      }
+      return list;
+    }
+
+
+    const DEFAULT_POSTERS = {
+      27: "posters/Mantis.jpg"
+    };
+    const POSTER_CACHE_KEY = "cinema_watchlist_posters_local_v1";
+    try {
+      localStorage.removeItem("cinema_watchlist_posters_v4");
+      localStorage.removeItem("cinema_watchlist_posters_v5");
+    } catch {}
+    let posterCache = { ...DEFAULT_POSTERS };
+
+    function applyPosterToDOM(itemId, url) {
+      if (!url) return;
+      document.querySelectorAll(`[data-poster-id="${itemId}"]`).forEach(el => {
+        el.src = url;
+        el.hidden = false;
+        const fallback = el.parentElement?.querySelector(".poster-fallback");
+        if (fallback) {
+          fallback.style.opacity = "0";
+          fallback.style.pointerEvents = "none";
+        }
+      });
+    }
+
+    async function hydratePosters(mode = "missing") {
+      posterCache = { ...DEFAULT_POSTERS };
+      Object.entries(posterCache).forEach(([id, url]) => applyPosterToDOM(Number(id), url));
+      const loaded = Object.keys(posterCache).length;
+      if (mode !== "silent") {
+        showToast(`تم تفعيل ${loaded} بوستر محلي من مجلد posters`);
+      }
+    }
+  </script>
+</body>
+</html>
