@@ -1,0 +1,1567 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>دليل السهرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06080d;
+      --surface: #0c1118;
+      --surface-2: #131b26;
+      --text: #f6f3ec;
+      --muted: #a8b2c2;
+      --gold: #dfa85b;
+      --gold-bright: #f7d594;
+      --cyan: #6fd8ea;
+      --border: rgba(223, 168, 91, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Tajawal", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(103, 212, 232, 0.10) 0%, transparent 55%),
+        radial-gradient(circle at 85% 15%, rgba(212, 163, 89, 0.08) 0%, transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 14px 76px; }
+    header {
+      background: linear-gradient(165deg, rgba(16, 23, 33, 0.96), rgba(9, 13, 19, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(103, 212, 232, 0.12); color: var(--cyan);
+      border: 1px solid rgba(103, 212, 232, 0.35);
+    }
+    h1 { margin: 0; font-family: "Amiri", serif; font-size: 25px; font-weight: 700; color: var(--text); }
+    .sub { margin: 6px 0 14px; color: var(--muted); font-size: 13px; }
+    .progress-wrap { margin-bottom: 14px; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .bar { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .bar > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--cyan)); transition: width 0.25s ease; }
+    .controls { display: grid; gap: 10px; }
+    .search {
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 14px; outline: none;
+    }
+    .search:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(103, 212, 232, 0.14); }
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 8px 14px; border-radius: 999px; font-size: 12.5px; white-space: nowrap;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .chip.active {
+      background: #f3f6fa; border-color: #f3f6fa; color: #090d13; font-weight: 800;
+    }
+    .toolbar { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; }
+    @media (max-width: 640px) { .toolbar { grid-template-columns: 1fr auto; } .done-sort-btn { grid-column: 1 / -1; } }
+    .select-sort {
+      width: 100%; padding: 9px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 13px; font-weight: 700; outline: none;
+    }
+    .random-btn, .done-sort-btn {
+      padding: 9px 14px; border-radius: 12px; white-space: nowrap;
+      border: 1px solid rgba(212, 163, 89, 0.45);
+      background: rgba(212, 163, 89, 0.14);
+      color: var(--gold-bright); font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .done-sort-btn {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+    @media (min-width: 980px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .card {
+      background: linear-gradient(180deg, #101720 0%, #0b1016 100%);
+      border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(103, 212, 232, 0.55); }
+    .poster {
+      position: relative; aspect-ratio: 4 / 4.4;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.04), rgba(7, 11, 16, 0.92) 78%);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 10px; cursor: pointer; overflow: hidden;
+      border-bottom: 1px solid rgba(148, 175, 204, 0.14);
+    }
+    .poster-top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .rank-num {
+      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 8px;
+      background: rgba(212, 163, 89, 0.14); color: var(--gold-bright);
+      border: 1px solid rgba(212, 163, 89, 0.35);
+    }
+    .warn-dot {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 8px;
+      background: rgba(212, 163, 89, 0.18); border: 1px solid rgba(212, 163, 89, 0.65);
+      color: var(--gold-bright); font-size: 12px; font-weight: 800;
+    }
+    .art-layer {
+      position: relative; z-index: 1; flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; text-align: center; padding: 4px;
+    }
+    .art-layer svg {
+      width: 78%; max-width: 148px; height: auto;
+      filter: drop-shadow(0 0 12px rgba(103, 212, 232, 0.14)) drop-shadow(0 0 10px rgba(212, 163, 89, 0.12));
+    }
+    .title-art { font-weight: 800; font-size: 15px; line-height: 1.25; color: var(--text); direction: ltr; }
+    .sub-ar { font-size: 11.5px; color: var(--gold-bright); opacity: 0.95; }
+    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .title-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .title-ar { margin: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .type-pill { font-size: 10px; color: var(--cyan); background: rgba(103, 212, 232, 0.1); border: 1px solid rgba(103, 212, 232, 0.25); padding: 2px 7px; border-radius: 999px; }
+    .tip-strip {
+      font-size: 11px; color: var(--gold-bright);
+      background: rgba(212, 163, 89, 0.12); border: 1px solid rgba(212, 163, 89, 0.35);
+      border-radius: 8px; padding: 5px 8px; text-align: center;
+    }
+    .meta { font-size: 11.5px; color: var(--muted); }
+    .card-progress { height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .card-progress > i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--cyan)); }
+    .move-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; }
+    .move-btn {
+      padding: 6px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .move-btn:disabled { opacity: 0.35; cursor: default; }
+    .watch-btn {
+      margin-top: auto; width: 100%; padding: 8px 10px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .watch-btn.done { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+    dialog {
+      width: min(540px, 94vw); border: 1px solid rgba(103, 212, 232, 0.35);
+      border-radius: 20px; padding: 0; background: linear-gradient(165deg, #111924, #090e14);
+      color: var(--text); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(5px); }
+    .modal-banner {
+      padding: 20px; background: radial-gradient(circle at 25% 50%, rgba(103, 212, 232, 0.12), rgba(9, 13, 19, 0.95));
+      border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 14px;
+    }
+    .modal-art svg { width: 82px; height: 82px; flex-shrink: 0; }
+    .modal-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; width: 100%; }
+    .close-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 6px 12px; cursor: pointer; }
+    .modal-body { padding: 18px 20px 20px; display: grid; gap: 14px; }
+    .synopsis { margin: 0; color: var(--muted); line-height: 1.75; font-size: 14px; }
+    .note-box {
+      border: 1px solid rgba(212, 163, 89, 0.45); background: rgba(212, 163, 89, 0.1);
+      border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--gold-bright); line-height: 1.6;
+    }
+    .note-input {
+      width: 100%; min-height: 64px; resize: vertical; padding: 10px 12px;
+      border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-family: inherit; font-size: 13px; outline: none;
+    }
+    .parts-box { border: 1px solid var(--border); background: rgba(7, 11, 16, 0.65); border-radius: 14px; padding: 12px; display: grid; gap: 10px; }
+    .parts-box[hidden] { display: none !important; }
+    .parts-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+    .parts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+    .part-btn {
+      padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 700;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .part-btn small { font-size: 10px; color: var(--muted); font-weight: 500; }
+    .part-btn.done { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7; }
+    .part-btn.selected { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(103, 212, 232, 0.28); }
+    .part-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 6px; }
+    .part-lens {
+      font-size: 11px; padding: 2px 6px; border-radius: 999px;
+      background: var(--cyan); color: #071018; font-weight: 800; line-height: 1.1; flex-shrink: 0;
+    }
+    .modal-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 520px) { .modal-actions { grid-template-columns: 1fr; } }
+    .smart-btn, .copy-btn {
+      width: 100%; padding: 9px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .smart-btn {
+      border: 1px solid rgba(103, 212, 232, 0.45);
+      background: rgba(103, 212, 232, 0.14); color: var(--cyan);
+    }
+    .copy-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); }
+    .top-btn {
+      position: fixed; bottom: 18px; left: 18px; z-index: 900;
+      width: 42px; height: 42px; border-radius: 999px; border: 1px solid var(--cyan);
+      background: var(--surface-2); color: var(--cyan); font-size: 16px; font-weight: 800;
+      cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .top-btn.show { opacity: 1; pointer-events: auto; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+      opacity: 0; pointer-events: none; background: var(--surface-2);
+      color: var(--cyan); border: 1px solid rgba(103, 212, 232, 0.5);
+      padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      transition: all 0.2s ease; z-index: 999;
+    }
+
+    .poster-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 0; opacity: 0.92; transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .card:hover .poster-img { transform: scale(1.04); opacity: 1; }
+    .poster::after {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(6,8,13,0.72) 0%, rgba(6,8,13,0.12) 45%, rgba(6,8,13,0.88) 100%);
+    }
+    .poster-fallback {
+      position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 6px; text-align: center;
+    }
+    .modal-poster-img {
+      width: 78px; height: 112px; object-fit: cover; border-radius: 10px;
+      border: 1px solid rgba(223,168,91,0.45); flex-shrink: 0; box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+    }
+
+
+    .card.reveal {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
+      will-change: opacity, transform;
+    }
+    .card.reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card.reveal, .card.reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+
+    .load-more-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .load-more-btn {
+      padding: 11px 24px;
+      border-radius: 14px;
+      border: 1px solid rgba(103, 212, 232, 0.45);
+      background: linear-gradient(165deg, rgba(19, 27, 38, 0.96), rgba(11, 16, 22, 0.98));
+      color: var(--cyan);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .load-more-btn:hover { transform: translateY(-2px); border-color: var(--gold); color: var(--gold-bright); }
+    .load-more-info { font-size: 12px; color: var(--muted); }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    header { position: relative; }
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; }
+    .brand-logo {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: none;
+      animation: none;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .brand-logo:hover {
+      transform: none;
+      filter: none;
+    }
+    .brand-text { display: flex; flex-direction: column; gap: 2px; }
+    .brand-text h1 {
+      margin: 0;
+      font-family: "Amiri", serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+    @media (max-width: 520px) {
+      .brand-logo { width: 82px; height: 82px; }
+      .brand-text h1 { font-size: 25px; }
+    }
+    .sub { margin: 8px 0 14px; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+
+    /* Backup dropdown menu in top-left corner of header card */
+    .backup-menu { position: relative; flex-shrink: 0; }
+    .backup-toggle {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(223, 168, 91, 0.30);
+      background: rgba(19, 27, 38, 0.92);
+      color: var(--gold-bright);
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .backup-toggle:hover {
+      border-color: rgba(247, 213, 148, 0.65);
+      background: rgba(223, 168, 91, 0.12);
+    }
+    .backup-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 210px;
+      background: linear-gradient(165deg, #141c27, #0b1017);
+      border: 1px solid rgba(223, 168, 91, 0.32);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.68);
+      z-index: 120;
+      display: grid;
+      gap: 4px;
+    }
+    .backup-dropdown[hidden] { display: none !important; }
+    .backup-item {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .backup-item:hover {
+      background: rgba(223, 168, 91, 0.12);
+      border-color: rgba(223, 168, 91, 0.25);
+      color: var(--gold-bright);
+    }
+
+    /* Refined modal action buttons: Search + Trailer */
+    .modal-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .modal-actions { grid-template-columns: 1fr; }
+    }
+    .smart-btn {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .smart-btn:hover { transform: translateY(-1px); }
+    .search-action-btn {
+      border: 1px solid rgba(168, 178, 194, 0.28);
+      background: linear-gradient(180deg, rgba(24, 32, 44, 0.92), rgba(14, 20, 28, 0.96));
+      color: var(--text);
+    }
+    .search-action-btn:hover {
+      border-color: rgba(223, 168, 91, 0.45);
+      color: var(--gold-bright);
+    }
+    .trailer-action-btn {
+      border: 1px solid rgba(223, 168, 91, 0.52);
+      background: linear-gradient(180deg, rgba(223, 168, 91, 0.18), rgba(148, 98, 38, 0.14));
+      color: var(--gold-bright);
+    }
+    .trailer-action-btn:hover {
+      border-color: rgba(247, 213, 148, 0.85);
+      background: linear-gradient(180deg, rgba(223, 168, 91, 0.26), rgba(148, 98, 38, 0.22));
+      box-shadow: 0 0 18px rgba(223, 168, 91, 0.24);
+    }
+    .btn-icon { width: 15px; height: 15px; flex-shrink: 0; }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="header-top">
+        <div class="brand">
+          <img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAABP7UlEQVR42u29d3wc1bn//3nOmdm+6pItN7n3iruxkWWwsSmhJBIdAklMCCEJpNwEkqz3ppJCSC7khhJCD0i00GyDsST3invvRcWS1bfPnPP8/ljJGAKE/L4399rOvHkJydLuzsw5zzzztPMcwMHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHh3xJmJgA4seLLY+tXf2n06b9z+NdgOEPwr0dLcTEUM4Ctzmj8axHOEPyLtHMoJIiIj6+7ozc0D1fEoxo2fKuQiDgUCjnj7gj0WfoIVKpYafay5gDb7RcBwIIFzrj8q3DsuX+J7QwiAp9cc1dG0orcLyRlSoKVslS8Z/eM79Hg/2rveo0zWo6GPgsIEQAkVXyqy6Tso8fb3Ufrol63y8yqbYhOOf01Do5An/mPPQozb5hvppI8PS/XG//ds3tHP/z8vpF5ud64ZYlJXBkyiMKOdnYE+uxwBgHwiZQ51O838/cdiog1Wxr7rth0ot/x2pj2ukWfOm/9YADMjnPoCPQZz4IwEwG2ZZ2fn+OOPf23g0VtEdto7VCep18/3D0v25tUCTW967XOgP0PO+HOEADMIVFVVSVQBWAmgCpg5oiCTxS2itN+Li0dzhUVO6m0tEIDDCLipnX39Lbs2ID21mRi8YraES7TADPw9rLjY+65afh2KeXIyIZvFRI9WJdOtBAqKkpFaelwBoCKip2n7OvSz3D+VfkNNLNqpqZwWDsC7QCisAaQFobw/1t0AwDiiY7zCwt8ePTF3f2ONcTzfG5TMzMO1UR7Vrx7uKjs4qLm5pboNAAvY8ECojA0UKH+366i2pnIfyOBFviYEOX88ePFoxs36q3l82b5PXKkzUbU0kwSxATWmogEsWZmFlLaBKnIlDYJlyVIKknQKa3JLVLS65E7iWjP8bV35iKVGivAyderaibEExoXTspfm7S08e7quokvv3vkvBsu7bNQQU87ufeud2lwuL1p+c0jogqDlS0TAMBCaqGUCWi3baVMDdtgxQJIp821gpRQ0CSIJJRB5Lct3jbkyldWzp8/Xjz66MaP09R86qZ1BPqs52Mn8vH3NyoAcJvi5txMz40dcQ2P20AipQHAJmINISwCWVLKKEgkDENGBImIMGSSIW0hWCtbIqmt7wKAjsVnZGe4cxetrBfb97f1D/gM/vIXhmxri1pyxaaGCZt2N/dftrEpb+ywbERr4hcAeNMml5npF2XSMDSYDNbawyxdSlkBZZtBW4kAa+1lrV1gCA3tZk0uApnJlLIzfYbREU09BmDZ449tVI6GPoetCQDcu3fvAcw8yDRJuYQUAMBSkk+yqDmZUsdOJHv4XdLeWxPnuiZLu91mQmukzRCGDYJmEDMgWMMEKJOFTBDJOElhukyx8vN3vrq9ZsN8n25LTA1k+FPPv7m/uKU9KaaMyjswbVy3k7bWGFQUrNm442Svv759YMTMidPeb2mLX8jbS9+hkY9vrvjD5w/ZikdrVpJZBwQrF8AuQewCgQlsETOB4AI4SQzLStlm724eeHsRDtfHe2VmFlzYs5vLjKVISynJMACVBMctS9q23H3ixNFDXWPiCPTZiQRgW5Z1m2EY98ZiCm1KdxofFsAMJkJbVEEawH+/coxfWlRPGdlut9YfNo4/eGqfMrxhSAGX24QQ9DAAxFqSk3KCRv6aDQ2uVZtODPK4iL8wp+9mzVq4TMlXzuq9edvepp5V6+sHb9zZsLt3D59393H3BACrvnH/+sNa6R8kkxY06/ShCKcsJf6IxUQEtLckcP2lPa0H7xkqGluSF2vCvNomCwQCCQWAYEoN0zAghAoDWNA1Jo5An8W4XEYyZbHK8pPdt4fHNAypQEIpxZydafCAnh6jI265umeb6qKpufB6pQakzYAGBJihGVqzhlKaGWBoQJuGoFiSD4/O6Fvxh+O3isNLj5UE/R7sO1aXfbI15epR4E5cPK0g2tGeDAiDaO75hW1//OtO1dic9B4+3uEfMSC7OZGgGcy8eubMEc/bcXV7wGN0t2yliVhKSRIgCCmEEDAMIgPMglkTmEUsnpIFWSaiMSUG9Qkk504tsDuiNgkBgFnayjaO1CXsjgQbLpeRckyOc0WgDYHWDktee2E+F4/JEDsOx1PBgCuZSDJPGhF0ZwQM17ETcd0j360H9PQohlAQMkkkLIJgBtkgspnJ0mArLc5sa5A5qCjnN1d//bXk91YUjfH5XEP3HI3GC7J9yaH9gid3H2rPfW9tXa/r5g3YT4ZQ762r63WiOWmMHZpdn5XhSR6oiSEv2zP8ePU3B1ZX79xX8Ycrf7b3SNu9AoiRIJeUwkMMKQiGIHYTtAesTK1sCVYGg12WpXVDq6W75XpcX72qT3TD7jZ43USRjrg5sq/HWLYtKh57s1HmZfx71O38Wwh02nwg+DyGfnHpSbzwboPH55Oe/CyXnjJquHaZgisqm6yHXzruZqUAzQAQAAEkBIQgEAFE6e/MDNYMKXQ0GUsuA4BU0rq0W46fHv7rnp5rtzUOvW5ev63f//2mWS8uPjTsuksGHEqllHjl3SPDNAPXzRuw+f4/7z5/1pTu2+++ZdjJ2lhsLoB9pd9YvNb0mCOFNNxSGAClrR3NDKU0bKU73VsGGCBBEFLing60fefGIkNDuX7310OeWNw22qMWrp9TyP16+pLM2tTacpzCcwVb22AwQJTKznAZfp8hvG4g/OXePKiX19h5OBp/fflJ94CePnXLvEIlSRsazIDQQpACCQUiG0BKsUix5riQwtXannz0t0+srT+49Ja+gvWERJJbl22on777UHvhl68aWD20f1bL+zvbCtdubcyxlJZb97YVDO2X1RAMetq27G3pDkLyGzcMO06wLziw5EvlA2f/uWb+F0aGcjJ9VwNsk2CXANxCwGdAB7XWLoaWYAhB0JYiPLWw1vtq1Qn/lTPzY6MG+AL/Ob9v4vsP7ZcBn0GZAZeCJgvMsDU7An22M348aMNlIdH/yUcFgSFIi2iciQFe8KUiTB+dKdsiSfX78mPy+IkE3ffFAeKH84c+AIq/DSENCCgYxJAuhmEypKEhScFjWjAB+Ebu+c2f1wJazQv63b5FK4669x1t72YrxuvVtSNmn99ry389u3Pmk3/bP0gzKGkxLprcc8MrS44MZdbYdbCl93ura7qfPy5XdkRTc5jxzEPPrPsd8MDLQMJIx88jBtriLiQsE7YmkBKIJQ2YhoUO9fmkzXff//QBfvCvh12/uKM/z5mY443c2tf6wR8PGLGElrkZ2gUApjQEh0Jiwpth2rjREeizko0bYdHGMLJyClPtURttEds1aoBXXzRpiJ4xJmimUop//8IxvLmiyZwzOZ9umttj/Y7d0R+OLKv4zA5US+UtWW22nuFxy0T5osPnJRJKmKbEkZpIj9DXxqx8adGh6ZXrTowECRTmeq2vXjN093Xfq5poSEI0Zoln39w/dPa0gk1tHXpWzYb5LxNRDMD+z3LszU/P3nzT3B4lq7c2j614r86Vlymt71zXx/jCrAIjM+hKnmy25fGGuKsjpiAFpTpT49rR0GcplQ9N7N67e2bw58+d6OVyCZSMC9Lwfn7h87lkY0vKfvCFI+LZRQ00uMjP991aFBnU1387jX0mteGR+ebB7JZPnPjS0uG8cWOdnDDhUSvGZrHPq/M27mw21m1r6uV2kbY1i/Ejc3aebEkGJo7M31m5rm40oDHjvG67mlsTuVNH5e0/cKQ13+0SvHbbyd6bdzdvGdA7mB2P8zQAS7gyZKAKGgs+OObp9R0A0L9/thg74dEob7j2qz/8YlHVsfqo+08vHzficaW/fX1fnju5wBOLp/TW/e0qntJgUOEPrhsx6EBDtO3ir61ucAT6LKK8vFSWlVWozID3oaSNK79Z2p2ygiYSFstIzMbKbc3WY2+cEGu2NuvRgwLGb74+UI3t57qFxj6zqby8VE4oe/SzeFCat4dch08cvSgv6O7468Ijo9qjFnndEnmZZnRE/2DbHeEVV33/tpErVm9pHCkIuGR6j31f+vHyK799y9ANC5ebidaI7W6P2vL5t472fOB743dHG+OzmUNLgbCiEvA/qCtRXF4qacILa6NVV97w8LeHlt/zX3vlk2/W88Fai79yZc/UyL4e1+gBfjFpeAa3dqS+bivcWRDwvAagtGuMzrW5P6fLRzXIRYCMRJK8cmsrH6lP2M++cxJff2CfueNgRH7x8j7G4/cOb5gw3H9lxszXX62sLDY+yySXl5dKAKhtqJ9oShp07ETSqt5wspfXLTmWsOmiyQX7N+9uGrBjf1vGiZaEe2i/zNqh/TKPHK3ryN62rzlz866W/FmTCw/HEzZ53AZXb2wYcrwhrt2CB9dU1YwmAjP/41ppKqtQzKXSP/O1VyYNC17153uHN954SS+5eV/U/Nqv97ieWljPB2uSasWWVu7oSIKhDQXynctzfk4LNDPZfq/kN1e38A2hPVS1scVqiygNIv7xrX3Uz7864PVRfXOm5pS88SaXl8qSkurPlEErLa3QBCClEldmB936hYVH+za2JL1SCmT4TTX9vG6N766uHeTzGvzyu8eGXjdvwPtXXli0/dXK4yMzfCYvWlUzaPp53Q5nBt1aCkL9yUTw5XeP9s0MGK6UHftC+igLPlNYgqhCcXmpzLnob2+MHVUw7bffHPq3e2/um7JszR1x4spNbanrfrxTvLm6mX0ewVqz7jKbHIE+2wRaa0GCKGExMQOGQSYRw+c26LzBgabCOd7rvTOeP1hZWWzQZ3z8MocEEXj/kmtHg1VxJG7Zb604PkQI4mSKafLoggM7D3b46k+m3AGv5ANHO3oOH5jd1L9XsP1obbTA7zO4rjHhPVgTpQkj8vcnLU1E4Ncrj42Ix20G06xj73xxEBF9Ji3dpakrK4sN7/hn9xdcmH/j2MHBFrdLkBQM02ATDKRskBRE6Mylf9QmdwT6bBBosAAzDEmAIDDD0EqT1hqRBCvUKi+HQmLmzOrPbkt2Omo6RaVBv+F+e8XxPvuPtGeZBsE0CXPO771p4cq6gW6XRMrS1CPf3dS/lzc6fGBGvEeBpz1laTJNiXdW1Y2aO6PXVkMKGBLYdaA1d8naum6ZfsNM6vjV/+y1zpxZrTgUEuiwPbGEtgmAZStihgFBMCSBNUNZ53YF6TlucoCY+VRJEQEKADMzCFqCDf5nVnmEQiFB4bA+suK2HhCiREjR/tI7R/rYSiFlaxpcFDxmKWUcrYsWeFxSKQ26pLjnnsyApG7ZLn3pjJ67FYM8Lqn3H+voYRgwB/T0N1iWJstmlL97rLdpijaCnHF01d05RGH9z7QOo3BYIygVia6EYleFU7pfAgMgInYE+iyFqLNO7tQUUjqdDIA1SwT/uc8bMSL9mLZi1ueCASOwbnuT8f7uliyvR+pUSmHu9B57Fq+oOc+2NSzFonueN3nt3H6HWyMpd3Mk5b7+sgGHu+X6ErZmSlkab1UfG33JBT32piwFr0fyhu2t+Zt3twq/X2bZiZbZadOgTJySys9Eiti2zXRzEMEApUv3OisGz/V84TmvoT8s4UiXVqaVlEaGi/+Zzyorq9AnKr8WgNaXBD3myRcXH++eSDLZikXPAk+0TzcfNu442dfjktqymc4/r9ueIf0yo7G41ZpI2s3D+me3nT+uYE/K0uRxCb1mS0NRUQ9/vEe+L84MRBJKlL9b08vvMW2Vsq7cvr3U1Rl1YQAcAkQoVGyUl5dK/iQB74gJxWwwACEEPmhmQ/h3kOhzW0Nz2hk8zagW3KWmiQntqc/uGFWUCgAcU9GL3G7Rf9+xqF7xfmMPr8fgZFLjkhk9D1RtqO8TiVmkWVPAK/SNl/Td1tZhmaagV6Q0X2+NpILXX9J3n9ctNLNGJGaLZRtP9JgzrcfelMXkcQmu2tDQ52h9zG1KHh+sdxcDEG/+Yno2c8gIAzocrrbLyioUAVxemg4fflig01dORPjA6uj6+dxfhXWOx6HTM8qdGoo/7DH+c15+aYVmDgnLsq7J8JmJ8ndqeja1Wy4CkJ3htiaOKjhZufZEX59HcjyhaOzQ7GPnjyuIdsRUk8VqkxEMrG/rsJunjsmLjx6UWZtIauHzSK5a3zBgypi845kBly0EoaYx4X5rWV1PnwuZiXjySwD07sMdb913w6u7fvWVMdUPfX3cQy/fO/EqXjEtWFZRoT5uDtOFgeK0hQl0qkKQz/EipXO7Lwef9kWd6qprkv8JgS4vL5VE4D0Ld06TpKeebEnai1bW9nMZxPGkounnFRzasa8to7E15ZKC2GUKXDO37454ygqwtjf0K3kqUTj2t1HWeoWylbd0TtFuKQVMKbixOeXZc6g9e8qYvMPxpCJDgP9WVZMfTagUM1/CNd/o09KaeuVgQ2oggAtW7kvdebjZfuW+P3Vse/YH591JBI0QxIIFXdfT0WlrfeQ6Oa2hz/VVsv+2jWb0P9GosnRHZxLC5lv9HsO1cGVd/uHaiNc0BEyDMHdqj9pFK2oGu0yBpKXF4KLMhssu6F3XGrGjnqBxqr9A0I/lLR0p69KZvU8O7B1oSVoQpkG8eFXt8EtnFDZIQXCbArsOtntWbmk2A17p2bep9vb2jbv+y5TUsvVIQvlNZUUTljp8wio62qgf+lbp8F+L/4QGijvnMgil0gsg0zKdvoM1AzqtodPXXeEI9NnoFTJD47TAXXqVHhEEg9P25j/6iHSo7uB7pUOIMNu2VfSV92q6CwDxhKKxQ3IaO2J25t4j7RkeU2gG4YpZvXeaLuGxFDYXTHi0jkMhEQqFRN6Ux4/bmjcGfSZdckGvncwMt0vynsMdWUnLDowelNmaSGliEF55r9ZnGqLWVrjqD/sYL69v/8s722JyybYoWTZkRyyp1+1tV2D6zjs/nTw6HO6MpZNN3NnuAAQCp9eQAdwV8nHCdme72UEf+oH+KeO5K6Om4vKGoM/wrt3eIrbua/N53IK1Zlw2o/DgG8uO9WYwkpYWPfI9kdKL+xxuaU+y221UAgAWfNAT2muId9s6LLtsbp8j+bnuhGUrUprxZlVN4edKetYoBQS8Bq/b1urfsrctEfCI7JbVN10Ta449mOkVuiNmycZ2hfo2JZZsjaApovlQix75QfwiAOqc1s4wNH1gfTH0OW5znNMCrT5kVlA6y0KnfET6x9oZVFZWoWoqr8tTWl/uNuXJiiU1OZalYdtMfXv62nOy3MlNu1vy/F5Dp2yNWZO7HyjM97kTCXWwcMp/7073gQ5rojAzg7rNaN+RSNgH+vXwmTMnFByNJxT5vZLX7WjJK8zzxPr29MdsxRSJ2+KVyrp8r0fYdScid3hcbceiCWuxpRiN7ZYa3ssH05B4b1uEHlvSkuJDV/Q97Uo7pfgjAswfE8p0BPrsurgP+4Fp66PTR/zHuiodqkM8Zn/B6xJ9dx6OYvWW5gy/T3IsYePS6YXHK9c39E0kFZhB2Rmmun5eUU1zazxTCF5OBK7o/AwAqFoQkkQVSkOvbe1I5Vw7t+h4RsCliQjRhKKq9Y25l0zvXhNLKPg8gpeub8o6UhvXLpNGx7fcNLOtLfmr3KCLmjoU5QQlK81CEKvGNrV19+robXfdNdANX9LWndYFdxnSnZ04WJ/KKzkCfXaHOk6ZjvRZ1RQDhNIKvfftue5E0p7v9Yjkq0trM9ujSjAIedlue9SQLLtyXX1Pv8fgpMU0dUzBsVGDslLxhN3gSlmrgXRlXlcMeOaC9E0UTForolG7adyw7PjEkbk1yZQmn0fyu2tO9Bk3NDOZk2FoIsKJ5qR4fXm9L+gz1O69bd+IRpuqbi7O2tU718UegxNj+3pJ2+rtgwdvro1G+M5rh/TujszC1KlLpg/ieNz5n3JMjrM5kvF3DWI6U8gEzRCfmvrmUkEEVinv5UGvMe7EyZh+d01DrtcjEYsrunha95ate1ryTzQlpJSA20VcenHR3kRKeQhUWXjxs9GucF+nI8pEYV1eXirzLnmunQSW2IpdZRf32WNIAUMQahuixq4DbdmzJha0xBKafB6JhSsbMlo7rIQkzOa98wfke/ln0jRlShneAd1Ne2Zv8bVVf1r+pbV7kzl/ertuPPCbhKWUIPGRJGnXk8rJFJ7NEP6uDIJP+9+nRDkWLKhgALBS6s6AV2DxmoaMI/VxlyEJfq/BMycW1L61vDbX65EcTdg0vF9Gc8n4vPa2iGqHm5Z0amf+mJMBAPgy3W+2Rax4yYR8NaiPry2WsMjjlnhzeV3OhZO61XndBkyDcOB43FW9sUX6PcK/a3vtD77+yPbnSkYF7hhR5Hm1sV2VfuOOgXY0lvpJbXOcl2xuvxKATlq2PuUJfuASd9lfjslxNgebTy/JYT5dQTE+SUOXl5fKcBh6/1vXTvB65YzmtkTq1ao6l2kA0biNSaNz60+02HS4LuHyuiUrpXHVrB4NALqB9fqi6U/UhkIhQYSPuGTgsrIKXV5eKgsmPFqnFG9ySe525czCRsvS8Lkl7z8W88ZSWowdGmyNJWwICbxWfcKfspQtSF+z/41LB93yyzV/uu3X665+Y/mNSyPtemn5spbgieYYRWLWHFTN9AN8VBqiSy+jy4hmBlg4mcKz235m/sApZAaz/kBh/oM4dDJlfSXoc2HjnmjLzkNR4fNItpXC5dO7JReuqOknpUDC0qJfT39yztTCZEt70uMy6e20hv8UY+bU4OvFLZGk69IZhR1Fhb5UygYxgLeW1/a5dHp+MmUzAl5Dbdjdamzc1W727REIRBN8GQDwjmvHvXx/1fodR61hs84LqNU7O7TfY3QLXLarvyAsdpuCGay75PmUcnZs6LNYnDldw9BVqINTKRZWINgInKq2Iw6FBHNIcGXIKC0dznvevGaY1xTzmUlWLK3vJqUh40lNowYGLY+Ls9ZuO+n3ewTbCrhsRs/a3ExTplLW5h4X/GVnV6juEw2hsgrFDDpsHF1v23prYb43Nef8HocsxfB7JK94v9GXk+EyhvYN2ikbEiTk6ytOHonFrVtGZ1iPbv/r3PlvLDq5LJLA4B2Ho+pkmy1H9fNpS4EL811zWxP8uq0UsU7P70ez/o5An7Umx2k2BhGDodLtyyFthQIcb3el/TVoCoc1UVhTSdgmCuvW9pgA+OcHj0cf2LyvfaHPI3bbmpNXzeptLlnXlGWltLAsTbkZrvhVF/Wpj8RtYUp6FQBOD9V9WkiwpKTaNqRZ0RHXntKLejcGfSKptEbCYlH1flvuVbN6Wk2tyWXNbYkvPP3atsEqFdi58qj5t4YW65GnF58IuEzo7Ydj8sl3TmL84ABZStOcCcHSu3899f22iFUPgtC6szqLu9qKndst7s7pvhwMDc0ApXvLSr/PLT0uGynLXtnSnniKRlbUEwG68a4M5PbMim0+3t2XawIJ20L3QBzBcb/th17x+q/OiEcTCkAgPy9gDnlndePcoN+cG4tb40sv6untXeDu1RJRW9zBblXpiGDFP36wd4bzAr7u77Z11H9lQC/X0JkT8sxXl9ZRVtDc9tbKEy8/cM/gvyQiDbVovfuCyleOvVTTHL/8qXebMLQnqeIxPrHgicOitSMFt0vCZUpR1M2D7IAcCzRkJeJ6rdZ8BadtLMkfDWM6An0W0Vl4ozVYK60IcAV8Ekcakk/07en/bbT963ux+9jYaWMKfrXrmDV59dt1/Tfu2x8cWBRM7j/anmVIbvD7XHy0bn1y5sRuh+/+yuym+WVDl0fidt2wAYFjN/+w4jdA1o+JqN/MCeddFI3GvyRgLOoz7XdxLi+Vn2XBLRG4vLxU5k//dcehd298Jxa38udNzXn4yZd3Ln3v3Ye2jR+fXWBtfOf653/9uZt75hkjK99vQ6ZX2F+/shD/9cpR+fryE2QKht8r0RZV2HIgRvdc1Q3bD8cMrIh7wdzMGlDqA1c4XULqaOiz2id0m6bM8onKSGvka3968XN1O8obb1v957WvvbysadC8KTlYsq4ZF02WaGyKtuXlelviFtUUBDywbU66XS51pC4aaO1I5h483pZ4tHz35795/YBDr/36iuwbL+u3nvd++x1Y4j0M9/2ZKGwDQNWOhs9exZduJUBPrkg+vGBB+YMDLzWZ+XfnxTdtv/9n9+y8cXhff359qx09XBdrnTjU6352Ub17SC8hpBBgCLjdgO7MbR9tTHHS9mPCkGALpp9f53IvH8rMUJrFaf4xNDsa+uy9OCE8R08kfnnfn+794dzJj3696k/7Qu9sTGRPHxVAdoB0fXNSC6GpfEmdiKXItXxbpI/SQhT1CLT98htj3pr/k3WXK5upd49gQ8U7x4aPHpix72ht1HOyxcqurY/N/O1Ta6669fIekBuSq7a+cNnjo67p8SLRozEAKC8tlZ0F+B/jrIYEUZiJwtrtElhwz/C+f3vshuKtb3x5xF23vXnpoN7ueGbQXbfzcETkZfto9dao77lFtZ7jDTHkZxAumZKLt1afhJSMjriC10WYe15ANUfYyAnSM+ef92h2dtA1qTOsQ13uMHemv89l3+mcFOiyigpVGSo2pJ34yrgRvtS7v/vD8jfXdUydOMQLr2nbD71SK754SQ86UJuQTy5spLwsF4SQXo/bgGIDRT1k445DcT5+IpnHYBxvTOZqVmBtgzXbP/3qkPagh/wDe3tiWivPwxXHpt06L3/a4d/t//66P8/97cTbFj5ORKq8tFSWllformwhM6iiolQQhZUUBFs9MOTZBzd8YVPl0d5vVR6du79vZt3MCTk7e+a5PWu2NvV9Y0VLVlPrCWlIgmkIdM91Y9WOdlwzKw8Denjw/t4Ihhd5cdvcXLVkY4dx86zMk5d9f+iPDtRs/e1Db8SkICgiyC7/WClAEKl0hB7SEeizxdJItxuwedUc40ePN67tnW8WZPph/fcbDUZNk2U0t2lcO6en3dhqc06Gy8wMmMwsIKRQloIc0jej8VhdNFNIYkOSVkoJZTNrEEWTyvC7TflyZS29Ul3n3bo3A6P6+XRTm80vVzcO/sq8gkdeCF9w21u/nnHvpd+tWNqZqKPy8lJBVKGACsX884FvP7b5rvee2ZC9ZvOJoUdq3S2Xzuyz6m+Vx6e+9F7t6NuvKtohCO0tHbbMyjBY2UxKa3hcEnVNcWw9EMGs8ZkY0sfH/bq71aG6pHF9SZaVhP157POnsnzi+nSDRggQgQSBNYTWmrcfS5wPV97gayoq9nZqau0I9BlMKASxAGEs/vXUgkWr25f0yjcKlm5us5dtbTNTNsHvkcjJlMgNSll7MsnMQNICMRik2bBthd7dXHrr/uaBSUuTJCF1el8VshWjV4HL7pUvXOt2NJvxhKKq909ixRai4X0DmDc+qNftbOXl2zsm33lp/nsv/GjKw0LIX+XDqC0pq7CZ33avf/XVG9a9tPvylVtOjmjpsCJzp/Xc+cxbxy94rbK+dzJpw7IZr1bVD/ztt0YsffHdmrHxpJIAWGlQLKHBEGjuUCgem6lfW9Gq+/fwGE0e3TZpmP+anlctWRYZnFOYsnWKWfs7nc+uRD+BWcUSnB8ImL+PtmDeuRjwOOdsqRE7Sykchq5vUws2HbSKigoMa+uhhKFZINNvIGUxtGYIKDQ0xSngk6pPobd1cJ9gy8gBGYeG9/MfLpmQ3yRY6/wsV7PLRTHL0qQU6GRbikb29+vG1phxuD5OPo+E35uuudi6vw3/+cxhcbItKW+dlWOv3Bmx1+5L3mnC/l5JuNo+9M4tU/YtfPEv2/Y13P7gcwdG/uwHE191GYa876EdN+w7GunNOr16xeeRfLQ+kd3Qpmn04Oz97TFFsaRNLhP6kml5qV9/fXCqoVXbdSctUZApjUE9XEvvuLr72J5XLVkcCkH4c0yLNZPWfKpshdLLZqE0hNaKPSaVjB8+oHendhaOhj5TTQ0GEVUofndi7qtr+PrqLREOeAKd10hoj2sEvRIl47I5w0d64rCgPXVMXuKd9S3t11/a78Tzi2p7fv6iXtvv/8vWYaMHZR/v1b2wtj2SDOQGDL1pX1t+Q1O0z2XTcr2VG5tlQ0sKPfPcaXeLGS4TIAgM6O5Wr61tNlIW4bz+3h8/v7PPz2ObJ968c1/jd//zsX2D/+PWQW+t22Z4nnxu98AeBf5DoObRpoRisAQRpCDuiCl6ftGx4V+5us/R5rZE/vB+HmvaiKD/xaVNrsI8r7t/LxuFecbha+fk3bfg/h0vJWZl5FeGio2ScLW94EKbTjXTYT4V1eCuZQ0ABEl3PJXIAXDM0dBncvi5LJ2hO9HhHfzke02ZR0/EIAhU22ShW44LpcW56sdf7K1cLoOiSS2TNrsLc0VmrwJXnssl3MMGZuzLyPDV9euRcXJYX38gHouMHtzbPaypIzF0QKG72w1zCyN7j3bweYP9fNn5eSACIjEFrTQicYWpQ4N20OuSy3ZE2l6rPnbxj56493flP8597Hu/2/qHjbs71HVz+2z60R93X7h4dd3op988UnLHdUPX52aaTZbSpLTmVEqTBonzhmXVD+/rs7bvaer+gy/2O7HnaCyowcGpI7xurwfL7v7eiOuLv7Jw4N2/2r177oXd1tjsXtw4ouCUASFO68PR1bagM8rBUgjWrNsG9w82dDaDZEdDn6E83FBBAPDFB471XL83zmP7e/XJVkueP9yvb5ydh+Xb47JvoRcKsi0v01h551WF60y3seXeB2ZuAMY3T/r85SkAfNltPnWiKRacccMfs9B+ZOS2qvqxHoPnVm2ovSAnw0R9s4WBPX36upI8fmFJnVy1vYWTKaUun5Jn7Doa21BfV/s55u/3+tuDT2zfdCDW6/LpubvfWtXkX7G5aWR7xJZBn6FqG1PZry05MOry4sJVj7x06PJMv4Hxo3J3FE8o3L5yU/3QUYP86s8vHxhTkCs7vnFt/xXd88zqi78y+WWie/cC3ondur/00vC+/iuvFRKZPomMeMtFzHgHVUEpRBOBOld6dxVBMyDASghhRBN68SsPjTEW/3ZpTwDHOstd2BHoM4zqzoYBu44liyybKOgVPLqfW+2tsaQpCJdODi6fNDz7dzPnf3PJGwu+qT4X3hgDgEe/c/xbfQqrS6o2/8j/6KIGcrtzIrn53Y/fdXmvIw+9cnxdU5v+C3P5rwdd8lqvyKq6z7+7tu2W/t09o5ZtbkZBhqG/dVUvcaA2brC2H7v/2c233/vVW7723P1bHrIti30exBavqe/zWmVD0Oc14XVLBpMgYv303w7PfeA74148Vh9fNXdaj30VS45M8rrt3Kyg9FmaDz75s7H3IMf/NgoeOEjk6zF8QP6V37tp3MvPLW0Y6TYlth6I8PsHYtbl07NcdY3xu4iwmBfaJARBUGdzmU6B1jqdBHcbjHhb5McHNzXdALJecsJ2ZwGxBA8c0MOFLL+paxqV68opwa2zxwe/nTl3UeXgoqKSttQ1j4Wvyz+/7ZULx648Fs9ysft3fr8bmw/FIQnQIEwcmoP8HC/cAQP9sqXdo9dNm788t/sbcyfllF91U69HT2zoKGlrjd8llOuiRRvbmvwGz7/1GwWLlj0270XD1VH67vqm6OThGdYV0/OMnzx5xGXZGpK67HzAtkFEwu6R7xbxpGUeqIn2nDIquz7TT/t/+oeSEBDYuvKh1zIWb2298o9/K7yuqCh3ektcIzvTjf7d3bz7WEwTCblwXZN5wVg/my45Z9erF/dFtq+ZAEldXUc7LQ5itk3DNAszrLt3vTotebQ2/t1hQ3IfcQT6zEYTAFPKoqunZWNkkdtl2/hFnxz926x5K6ffedXQ9WMHe8at3JUAM8VyPv9e06on5tzXLdvFK7a2pNbvbjO8bonWjiRmT+jFq/e0IhKzCT4Y3XK8Ey6a1G2C10Phxc8fmTf3m++9LgW9vuGRWTP75YgdV14ybOiO5bEdSzY092VhWHMm56S+84c9wXW78lPfvG5A08otLYVaayQtTR63qb9ydb+17XGd+PWTe86fMylLScNcfuUddzwANNcTlanKP1041+13vz1rYgG9tqIJja1xdERse8OeFvG5GQVi61OHZWaQsHZnO+04ErPPH5ll1rckvorJz/4g9fxERQSItOmsGGR43KZ5siP10+t+tv737/z+gm3vbooGjJXpEDSdQ+Ud55JTSETpPWAvHhfok59lYsow3zWlobX3Tr7rYCqY5fujpcS4RMJOGJKTKRtv27rcZUj6omZN725oddkK0tYsB/T0ycI8l7F8S6uRGTBkR9TiiydnRwcPCFiWFPvb47SamUlpxpFm/8bLZvX68aGajmW/erGu74xxOfaR+qjx7Qd3ZPvcwli+ucXDLFovnlrQdPxEjIb08UW/clXR/ljSwrC+QTG4X9bBz9817dbrv1X+7Zvm3GARlSkA8EjfJoupsV8vnzVrfG4sGtPICprGqu3tolc3jxrQ08uplEYipbBobatI2YpZqS8DjxqtUb3Q45JKCoLXbRp+t2xfs7fjhtnfnfrzJ++bWh2N2yOOn0xGfvn8Xte5Vqp0zqQ/mUELFgCVDxUHRhWZvxpSZH7p/eUnl86c3GvbzbNza55/d99t8yZ179XQriY1dmjDaxrXj/EdnhP0G9fuOxazHnqlVhqS0B7VuGlud1XTkKLl21rJ6xJwmwLfu7Ev5+e4XULyTy740tvVEz3vZV9dXHQ3IVH+l8WNxd1zTM7NdKtH36iRq7Y0k99nwJCCUxaL1g6Lb760d308yWrC8Jy2gb3c3hPNVsFdXxz5h9k3PfPtt8v39sjNCz5zwahu93/+giL/F6YP2Hn5D9458Z1bRmdmB80Sn5vVwtWNUkpB7TFGr24ePaiXl5ZtaaFMv4njJy2aPjpD9cr3BCL7du3771caK05G7TsLs83UgELXI2+v3H/V8j9MSlW9fqCqtskeu3xHRK/bHdXdgln/1djWGAHOnV4d546G7mxWaLI1KjdbPjXmlpUvvrrHev/9w8m+Gw8mnv1bePwDP/lRr3sWb04OtJS+a96E4bsaWpPf11rz4vUt4mRreie33AyDRw8MqkXrminDbyAS17hgXLY1qLfPdbIl3jQo3/fE09+ffGvK0puXbm79+YodbTnDi1wqL0PS5n2txvu72ygn0wWkV8uQ1hrrd7blWLa07rlxcM2huliB1yUPhh68ag71/8XTwwd0/83lk7PXTxmcMevwiURwyZbW+8hMbnnom5NuHzEi9/f1JyPxwX087imjMlUkphH0SSxc3WSMGRik/Cw3iICTLSm8s65VEIhrT6a+//bqa3ew1tdXrGku+o9fjQyte6Tk3qpNbZueW9oyALDtqk2toj1ikztHdc2/I9BnHiEAgN8g95ihgZ/l5hY8XbUrXhhL2FZBBvEr6+LffPB3tQeevCPvS421NQ8NH9I+NzfDNaTuZEK/u75VBnwSbRGFCydkqcN1UXGoLg63IWCakq8sKUz6vCYJQX85tvKAtbc2/vira9r6jO7nsTsSmp9+p16+tKwOcyZkI+AzoBRgSkJbxEZelmH/7KsDI++tOzHghUXHR/7ph+c9efH8V2YT3ePxZmRvHtHb/+0jDUlevKlVtcY0TxkWsNbsixdsP5b4I6prY4r1c5kBF101s0fCMCRcpsDB2iiOnEhg1vhsbo/a8LoF3l3fIuqbUzorYA7f/sKqi44de6C8/DsD7694YP+RPy9uvqe22cIVkzN05eZ22dCSgiBFR45EzrlM8TlzQRQOMwAa+9XcjeNu3VHkccvSRNJWAa80G9o0gZV1ok3nvbY+8r2av0zMiCSsu7xu4uXbOvTRE0m4TQG3S6BkfA6/ubJJel2ESEJh1AC/PX5whqepLZUaNqP37xYsjc7Pz3CJgIutl1e1Gq+vaqaakyks29KGbnluHjswg1sjKTS3W/z5C3vG/+OLg6NPvnksq+zCXN8dZf3+wzP64buC2d3vyS/IXNU9yzW4f4FpL9vZRidaLVm9rZ1eX9NiJpK2NaK3T/xwRe0NQwdl/qotojB5eIY5vJ8/GUvY8LgE3lzZiAvGZsE00ud9qC6JldvaEfBKJBL6Tmx82v101cnrtx2J+Qd2J2vRxnbecjgh8rNdYCZkeoX80119BQCEQo5An5FmdKi4WBK93vG5iRmXZfpNZtac4SUs3d6B5Ts6qKbZAoi+lzumV57XJS5qbE3xW6tbDdMQ6EhoTBmZqeJJ5q0HIuT3SiRTNi4/P8/OznCZKWW8SfkP100c6P7+i8tP4oXlzXLTgShMUyArYKKhJYVNe9pp3pQc9pgCP7ytf8ptihhBZH7lqj713bKNL/S58Innp4zu89I1M3J/DiI9dUiWbooo40hjAn6PhCkF9hyL4bWVjfLRhTXoU+i7LzDxxX2RBC/Nyzbdl03PsRJJBb9HYPO+DkqmNE0ZmYloXMM0BBaubRXN7bZ2mXQZ8gNZBA7tPJ7EE+820+pdEUrZjIDHQEIR5k7K5tLSbDga+gxmZ0E1AyCPKfr2yJHptrmCEE0obotpufj9tuiL7+3908b3m+7NDkhs2NWhtx2MkM8joBTj8ul5iSUbm4UggURKoU83j54xJsPsiNkYPjLnNy5X1qWKRXdmVkQsvO50eo2EAIPwclU9Zk8Iipsv6aX9HmmO6u/LLchxV148f9z53S984fUFt457bkSfwOez/JSaPTYLc87LFMt3dkBpkd52jRkek+A2hNAglR10FY0b2ufiwf0zfxpPahSPzXAX5rl0ytIgAO9taMYlU/LY1oDPI7D1QIw274+qrKAU25bXf/eN6n1/rNrSkmiN2DLgSTfkSKQ0xvb3oaibO7VvZ2scABYsOHfS3+eUQA9vKCYAHLdV3fgBPows8iBla8SSrAJek6SUTzOHhG3h+kjc5jdWN0ulNOJJhWFFXp2bYdDKre0yM2AgltSYMzlX98z3GM0t8Z2uoY+tdgfc361vTfGovj5YSoMISFkKbVEbYwZl4Pwxubx6R5vdLdsQHTElvjiv4DclX5x9MVH4YGVlsdG7u/+mi0YHHu6Iw+X3SNHYbtvDioI8oIcPbREbKVtDSkLSBqYOy0R73OLDTanvZ0x9prKxNbG3T3evcdGEbNURU8gMmFixtQ05maYe0c/PyZSGZSu8sarZiMVttEft25g3xATRc6aLCATVHtMY1NOjr56eo3MDcteg0hUnQ6F0UtER6DOQEQXpAp0LRwQr4inQeQP88LrAJ9stSQTU1UXv31ex6mvd89zeXUejat2uDgr6JTpiNi6dlsPLt7a626M2aQbyMj186bQ8xQz0LjR+banAYI9LXnDwRIIH9/JKxQJtEQsFWSbKSgpww5xCNaJfgDbsThhXXZC7+44resyVE5/7LtHtFnNIlJRU21/6xYrGq8Nrvj5tqO/qklHBA9uPa2NYUYBumdNNXTY1H/mZBtpiCpYmTB6RKfcci0AKMdOyMvrlZxh/AARddn4eZwdNEBEicY1V29roksk5OhK34fcIrNzWRruPRFVBlitj9/Pfua2xIfYLMCGRYuExiUf1ceukxWLCEN9viMAjRpSeU6Hoc0qgyyoqVGlpqSz5j3XLe+bIJ/OChnH4hJ2YOy4DSuk3fe6OI83tqXuUZn5nQ4eIJjSUYvTMMzGol1ssXNUkM3wGonGFGWOyU4P7BM36llRL7szXnsvJ9XxXKY3Nh2I6N8PAxeOzcV1JAV88MUdNGRbEyi1tclAvb+y+Wwb8/OBhc6L3/L8u5s7t17qazjBA5aWl8ov3r3+1w7LG31icff+wXt74yh1ROWtsFq6dVajKSgp57qQc9O3mxood7UopjbwC79095375L/VNqcjw/pnG9LE5yY6YQoZfYvHaZjGwl5e65bigtEZr1MY7G9qImflkh/0DQ3Yc8LqNhV+9tBtMKRL76ixz3nm+Z4fdVP0Sh0Ki7DNuCe0I9P8R5RUV+schiO/9IPuOgJsXBfymd0z/AF020f+fO54vvrYg29XtWEPKXrYlQkGfibaowtzJOdhzNE7HGhIwJOAyBX9uRp7yug2RneH9byJyZ/jl9d2zJI/p55VE0H3yXXbxmEyqa9bSZUD/8MYef80MeCb1mPvCfSVfr4iUd7YzoA+3PuWyigpVXloqb79/Y9vs71R+XxjmxHuuKnw2L8tQe2oteemUfBpe5LdtpfXofn7RPdtEhk/eSvQ55fO4/+L3meKK6fm2aQg2JOF4YwI7D0fEnAlZ3BZRCHglKjd1iNomS3fLdhftf3nOpdfOCPzYIC2G93Z7s4P0wrQ7L7o1FIJAOjLkOIVndPgO4AULwNSvOvGtspzLLx/veyxlq/X//ere9XUnk/cRwFWb26muKUVSErKCLhSPy+aFa1rg90h0RC2M6u/XYwYGPI2tKbto3qA/fO+a4fMvHZ/nvrE4L1XfkqKWKIuEBUMIRO+7rudzo/t7pw67duH1I0pf3sHlpbKr8/+nPUk4vc5Qzrtn8Y5pd7xzU1Ghb/L3r+vzNINjJ1ptozWmRX1LStx5eY/k9bMKfeEvT7x10KR+v21qtfm8IUHX8L4+KxpX8HkIi9c14fxRGeTzCpiGQF2zwortMUhJXN8Y/1H4ie0bAn6xfFgf1303/2T9dURhtWAB+Fxsfn5OVtt1bolMVFJtA5jPa+ZmXFGcMc8tzZEnmpNq4bo2w+MSaI8qXDG9QLtNk/cejUu/V6Klw8LsiVk6KyDN2ib7baJfnPjd1867b+WeuBzZ1yPPG+BXOUFj41cvz3zFF+CKIV9YeBBIdywt3TGcqSysPuuNh7IKFQqFxIidO2n0DRUbAdyy56WrwyOL3GX7jkWvHjcwcF5elulevjOCyYP891KP3/5p8wufW9qrwLjwwvGZyQ27W5GTYWLPsTgMSZg1LhvvbGiDxyXwzvp2efHEoPa4xOT3nyq+aNzNM2d19g6h9OCcmy2Uztm+HJ0NN6kqVCxpyqL25X+c/v3sXMHvvN+K3YejyAwYAATfMq87b9jTDqUJSjHys1w8ZXgmJZIKGV79x4fvGDExK4OOXj058KphyjXzphas6le2dGeXNPyzgvxRwuFO+zoUEhUjdtKQL1QcBPBLAL/k5deOqN7aWHxTSfZUpXjCE9+fOjHoM36fSqkLp40KypwMk5VisiyNvcfiuO2SQl21uUO4TcKuozG8vzfGF50XRF1D7LtE4SXloeGusvDOFJ3DzZPO7c5J5aWipKzCXv/YBbNNU1zQGknp11e1SpcBtLSncO1F3dC7wCX+uiQOKQkpizF2kF/36uYxmttSjQHDWpVfwPGy8MZxH/3oylCxUYVq/T/lVFGnYIdCITETVaIkXG3TjBd2ANgB4I9EwIu/meI1RHL/yVbVVFTozR3S26s37o2QaUocOWHhhtkBXDIlV7+2vEGYhsBry5vlxMFu7XYZs1c/cv70qbevXFFeXirPNUfw30KguzZxY2Za8/gFP8/yEhaujfD2QzEIIgzt48XUEX56tbrx1L5nGoRh/QLJoN/wdcSsjQPKlrR1yVsoVNxZmVitw2HoknC1/a8473A4rMNduzqHQqIKVaJxRAGXlVWosm+viQOIb3l+3sYMvzFnWL+AvX5P1CWIoJns11c20ewJWbx1f4SONcRo7a4OrNuVySXjMkRja+p+AOd/8AA7N02Oc7YlVFVlsaSyCrXhyRlfzw4YE9qjWr1Y3Sq5c0fVb1/TC08tPIGahgQMSdDMIAJ65ntgmAZIym0AUFlZbADgcLjaTn/97zVmoXBYl3RuVn/auYDBu6SQ6NPdy5LS+2r6PFIcPpEQLy5tlPdc0wNJS4EBPL+0WbZHlcoKeqateWzm7WVlFaqyslieq/N+Tgo0l5fKkpJq+/1npg9njV9KSerNNR2060gSts2476be2HYohuoNbbCUQoaPoDozfy6XYCLAINFxJu7pxwyCEFESAh6XBFF6IWx2QEIphdeXN9KBmhh995qeSCQ1th9OYPHGmDAkNFj/ZvNTFw4uKam2ubxUOgJ9FlAZKjaorEJtfW56dirOL/nd0rflQIweX9ggUjbjh7f0sw1D8n+9XIvcXDe2HYiiX6EbppHW3O0RixmAEtSfCIyqM+mx0xXBoQEA0NJh25oBl0HoX2iKzfvaKSdT4oHy4wj6DPzHDUWcsIAnFjXQvpokAl4ZSKTslzY8clEmlaX7/zkCfSZqZE7HdLuarWx4pDgvGtFvB31y2Ml2S/3g8eMiErPx2zv7w+OW9JOnjlHAK+F1EbYejMA0CFNGZqK5I4U9R6MyEtcsiC8++fYNGenPG2/+X2prZtCGR8abJeFqe+crV+a6DHFhNKH1/pqE0Ra1cf6oTDCAbQei8HokfB6Jnz5bi5wME/ff3getEYXw03UiGlfKZ2JUSsff3vBIcV5JuNquDBUb5Z2x83MkunVusfWp6cXxpHrE4zKGnGi11Y+erJNug/CNq7tjze4onni7EQGvOOU6RuI2xg0K4p5re+mv/mov2Uz8xm/GJ3rmu3yt7YkXhyrfDXSGRAW4MmTsOLmxPDfTuOpgbTJ29Q+2ezK8EA9+YwD/6vljtP1gBH6vcSpm2RFT+Orl3TBtZCZ+W1ELCca91xao3ExDJi17D0nMn/zl1cvOsXDt2a+d1z00Mcf0ucdZtn0bCbpOSkJTu1blVa0ywyfRp5sHzyxpwsZdHcgKmqd2WGUAUqRDeFfOyOPSWfl8/3M1oleBy77/a4MQDLiMpMVVpsv1S/Ik1/af9bfW/+1+4VxeKmuyPVkp256QSiXu8xg8o7U9ob/38EG0dNj03et78VNv19Fbq5ooO8MFxR9siSyI0B5jTB0exPWzsnGwNgFbab5iWoYKeoVh2ZoJeI4FPelzuzaOu7W61RHo/yO64qnrH51+ncvEg9GkXeAyBWIJpYQAx5IQxIL3HE9h6aY2GFIgw29Aqc4mb0J0Lt8ngBhNbSmUjM/GhROzsHB1Cw/qE1QjBgQFAFMp2FKK4243/bHPxa/8urNh+b802tHZElgfWHTN/aysG5TSBQQ2idnauq9DH62PijkTs+itVS20Zkc7cjKMzsYyONVgRhBBCIHm9hSU0pg9PgtDe5lgZrhNZs1MPo8hkykFn1vU2Ta+NfmONeVnc6z6rHUK8ju3ftCsegR8roJowoZtMzwuKQkEn5tARMjKMDFrfBCGIJAQEEKkO70QQcj0vyEIkoBoQkEz4cZ5hUjZZOgPtno3MgJm30jMGvu/fZ1K6aEBt9EzEkvClAIEbU4cnoFpowJo60jhquJc3Di3G7RmsNad3/mUUGvF0ErBVoxYQoGgAWbYOr1Hha3SiwUyfEZhQ2uiz+lj6wj0/yJdzQkNUxyKxO21mllpBZneyo0AiyAIgBDc1Gqnu25KghQy3VmlU0MLIoYQTAQthIAUhBNNWhmStJRCkYAiIZPRuC2EEBuAT91U83+OBQsY4TCEkOsTKdvHDCuRVC6GIqVYKksLgAWzoraoDQKgNEvWoM62o1BaQ6t0+QZYd7VwTHdTOtVuV4OJVEdMSUHy0Olj6+Dg4NjQ/zOO4d9dyb9Ix/xvV6kx8M8d8aNJbfqn3upoZgcHBwcHBwcHBwcHB4ezl7MiyhEKQYwYUUqlXb/YMZwRDn/iIs+PFtp8XGTio9GDj77m04p1/v9GOro+8x+8n9Kp6882NZ/1vBcs+OD3C8J/v0CWAVoQ+sT38rm6BvF/lfLyUhkKfXJFYGWo2Pg/qhKj8s6eG/8uc8EMqgwVG582H46G/rQB7KxlAIAdz5YURW2M0bbKE9KImabc3doztb2k5O+XQW1+erbf69PdrA47JjI8JNnwDta+I6dVzBEAPvLm9dkpIxrgdlfC8CnfEX9TTefnEQCuW3xjQVKzND1+S3qUTEUNI5GKUE4O2vOmPNf+T11L54auNRvm5/lTSmdN+3PzJ+08dbS81JsIBAJCWqRSSdPrBayotFW2V7uiKSPFkKxSTDKQ8pm2fmxF/5bTF9ruHbWhr5tc8Rhi0Mo0SWgCPBBSUUonbROstEp0jCyrjpx+bjufujDXcJlZJ5OphMvnk5RIuVSKpHbpFEg2TblpUfvpiuZMrfWgM1OYISgMvfyRKRf5XEZIMZ1n2zgiBTWQENlC0hBi1SIJf5Uu/t3Ia5cfr6goFTt2VHDpiEsKbDv1FICpQgjBoKe9GXT3c2snW+FwWIdCIbFgQZh3v3bFSAKecLkwIGXxE8KVuu+5tZOtBQsAorA+srDsIgX8QgEZQsiTRGi2bQ4IqAwS1Cqk+VzfopznaPB/Jfm0HYg/SaDBjJplt/yeodt7Fz/7w48KNHOpJKpQB9+9/hpW6nHFqhZMrWC2WXMPInILIY5qhgIjAOiB2uYa0y8mDphd0cahkMDMKrGz0fcTEnSnZbMG0AJwCkykNZPWKjszYOZ2RFM/GXfjkh9XVhYbVVXVesEC8LanZo2CgeeZuW/SYgWIJtba1swuIvaaEg3SkOUxRU9M++LSmtMVzpnEGff4KC8vlRSGXv3I1AX5Ge53UxZ7YNkzp81fPnzyl5fNnHRb1RgD1mitsbmoR+Buy5JziMD5OxpowYhSGln2dr2l6T9dphFMpbTglF4w+JJFyQUIA0gvQq2qKpbDrvrbtoRlPZ1I2MFEezw0+JJFSSAMorBmDomieeVLlOYtQa8cbFv22+5ExzXRZPwqpcWNBHGIwfcfOdZ6P28PucCfrByYQ4IArqu+eSizGgTNow9V3tKXCMyh0Knxr6pKFwSxVsPAep1J5hUpgXnKypiroWsyArKQWP005eOLRdKazUrfyaSzAWQCQMWInUQl1Xa8peHHyZSK+r0yk4T+utfCxOb22DSk4hPZpukpSy8CGelV7FVAOAxdtaBYjv7i0q2xuP2HTL/ht5Xal9KJMVJ1jBWJ2Hgm8TmwWELAf3qF2rXi0elfoXBYl5+By7jEmSbMZWUVas0j53+9MM8TaotYK46922PKpNtXr2cGcSgkOAQx9pYVeyfetmze0QZrgyDREwAwE0DpcGYG+Q1Xm2UzA9SeGfSl0p7NB9pwZmMBM4OkFrW2xSfGHJgW73KWAAAVO4kZxBptUhBD646en3szNnbz39qHXPbirv5zX/yyILmUtb7sWMPBEiJweXnpp46lYp6rGaRZBD1Czuw8J3wg0DM1ABhCHGThvq7f3L/uHjm3onnYlU90CCE6UpZmm7l9ZElF5Jmtr54ccsUrT7oE/dhOIgcASkuHMwCMH3wZA2hlZhagtsE3LWovub365Lhbq1sn3PrO7r2H2stIoBoAzVxQrU63kUmg1bKZBSMx/curOibcvjE2+a71TVO/VLV2/G1Vd8cS1hitOFmQ5Xp0zZ9nfKmsrEKdaUJ9xgh0KARRVlah1v11Rm8h8MvWDjtFZHyjrKJCbXhkvEkEpnBYUxiaO1c/27b+BgMnAKCxsYCxIO31W0ITMYiIPj1SIYlJSGDETvq4vzNDmoYgBTaYQRt7jJdcGTKYmQTr7cyQgkS/T3OkiMK6ddWXcoThHgjyPCyEkbBBM46uutubfhqkNXuXHby2xX5u4MXPNnAoJJghmNMVn1qDXJIEM2jEiFKjsrLYeHrDK4901BzckT7hrj51VQBIEIgAcjGDykPDXaEQBBh05X+s6hh73aLfAB+OXBCBbaUlwMRIH7fr+BwKibd/P9c99Ssrttoa81MpZmJ+cOXjJUVlZRXqTHIUz5gTmYliAQCqnW/OyXD5Iwm1edKXl20KhSAm3L7R+pCwdTpv4295b/W4m5Y+AgAfclJSVtdMfWqoSUKCAI3SCv3xQs/EzDBIaCBEnuz+p8JuttY5RFpAczMAlH78bUoAELF5DkPWF8388xtCyB3QPEjqjgmnv6aLsrIKxQzqtE+Z6NQCG9h2+tj5+Q165sxqFQ6DT43NB8+fzptJg1PJtNCOSJsWa56dFFz71IW5zKCPi9AI8cGxOoWduxTJJd9clCwvL5WTji77W1s0tT03wx0wtH0bAMycWewI9N8LdLUGgKSlLrAVsyHF5tMF/WMV4CeE7Gzb6JwORmYgyp8egRCMBR8WqqrOAneGlkIQmChGFNYjyypSVBK2T7w3f4AgKibQLpGUlQDwsTcFhTmt0fUcBVQyQAZ4CaBgpxKXp1/09x1APxr90AxD0AfF6zMbC7q0K3+ce09EDADCkJ03+Qi1vbzU5UbGA35TjCECV3yMiURa0qeFDPJ3NBCFoaWglURgzTwdAGZWVZ8xzuGZUuBPFIZmgKrB3ZUG2ZZu+meTClgAIAyYrrQwA0BbxE+fHuZh+rQjWIoBEkMPVd4yRTAs0mpQTMW+JqU4IIX8UY/Zf2lkZuoSog85t2UV6rg+MgnEHm0nN1SUl4ppydR6lnwCWk86+N4NQ4ie2/OPlnQRWEhBSH7m0BUJy2YkbTy68dnZUUq1IqF1j6BPdo8l+KHTbe6PPLLwISvtE/I7DKpVSpNmndcZrdH/KNLz7ybQpwZQ/JGY0ttUuxigqv9fH5QCQwLE9I8n/+8nYeapFRssYgkbUoiRZFukGJOgeQQDj/SdPfgHXTbwR4UZAHbsSAuMFupzWqmF/S58PtH5p6ajS65bTISvmYSLAez5R+eoodNpzc9wPV13gOmSsLV80E7ZG8HaJHBuJKZ/acrOqEjFTvqEKfiHQV1iFjptkJxxYbszRaCZ03t96OUPU70kjAahPwFcvvOTlwP9XXKiM2pgajdbpP6RCQ0iJs1MWBDmzqjehwWJiU0pkVLyub6zn3nq8Hs3TtOsnwarCYerdhZwKNSQPmb4I+lnJiLSB5Z8qRsERhOU98h7Nw8EyM2CbWbOJ7YjTPL8lk3ffJoo3PpJiZbThUtZSny2wWQSRDAMbB59zaL1Xb/f9PzFB4kowQyqqPi4UMwHKv5jzcLOG52BXjK9T9IRInB5aamkijMj0XLG2NBVnbayYYpKnS41mLr3mbkZpcMrPslWps5IxN/9zSJl2ZpZg/1Ry/L83bHyGygUglCsA0wfePv095qIGIAEUygUEn0vfHaVIegRIhoNS4a74r9/72AtIADwuM0LpTB2uUzxmjBonTCw3CCxVpJRQdLYAqI+8WhkWlpjflrYTwAEGPLTn24fCLROf2nLz6GQ2PDIeLO8vFSOu37xjlHXLTpABP7ETB/xadmeDyuPCgBcWWwoxdOVYhKC3wKA/OFnzqLaM0igqzUAMpmebu1QLZl+V/cTkY75FIZe+Ie5rlDoVCiJOsN2vOz30/O3PjPr55xu4p3WtABMv6dGgxsDHsOnUtZgANhRUWoyg0IhiJ5xrwynbfapYH24y+b9qEpnIhYAbK2McDisubxUer3uP4Fok9K69NC0nTeVlVWoqtCHmh8SEOYNj8w3wWqG0nixcPoTlb2Ln3qrd/FTb/Wa+eQbvUr+sgSmfBVMbFv2HC4vl6WfEGnpdBUofc8Yn2o7AcDGvW+S1sysNdILaQFPdn9CBbC9fLhrwyPjzQ2PjDe3l88Z2CWopz+xuiS5vLxUogKCQyHB5aVyR8Vws6ysQq3cY11bkG0ObWpP7Q9mmX9l/nA82xHoTsJh6PLyUjHh9uV1rPlbmhkuF8JrHp0245JvLkqGw9DUqU07w3bIzDKetmw1hgCuWlAsicBcXiqHXfl6B4hfzwq6iAXuAYCRZRUpInA4DD34kkXJba9e0VuQ/oog8fAnhd2klFESpJRtmwCwL9Bh5E9/okNI/qUQMgIS3zxaeePAknC1zZzO+pWXlwoicP7g+GStkt7eft5UXl4qubxUlpeXysrKdOstD4v1RLQHWk04nPnWqPTTJvRx88EkyFIaShFSn1gQ1Xkrjq/dqBhsA6QNgyIUTkdnyioq1MiynakJt2+0ZCD3HiuJawCgakH6ZmSAIJTNDE2gZFlZhaIyKAqHNZWl37vy0Rmz/G7550RKtbqkvGFkWXUEC0J0JlXinVFOYVfmaVpZxdPL/jjNH/CJBw2XXLb2sfN/Lg39jMfvOp7qUN6EFlPcJoUygub41kjqVuC0pfelFZoZtKPC/lF9c2Jaj1zvFZufm/2OFOLnhlftFTZ7lDZmGVC/ssDPjih9o5xDIfGhDvw7TkUABnlcUmqlhgHAoEjQLi8vlX0vfGHp4SXXPc4s7tQav9lbecPXicLHORQSKAvrmtfn+xR3zFeaGmnCo9ZH6x46j9dx5N0bm5hViZB8x6HKW74JhJOdupa7bOrNi2/061R0kNslZSTBwwhYXpn/94/4zvJQ3jRiei6ldG8hWETi9vQ1fy6JGS6ShrZZCVcOa/vSgAd3d8TtS7rs4qodDUQAr9RiiCFIMKPf2sdLLoBOtqds8pCggaZEqdctP6e0XtMWVV+dccfKLemamzOrnuOMLE4qLy2VZRUVau2j549wueW3UjaXKlu7lUabkMSmIck05bJUUv1q8perN/x9oU/632ufujA34DJ+oAk3kRAFzBwlZktKaoQwHhr2+Tf/EApBnF7vGwqFRDgc1gcXll0M4HtasymIEmTgx/3mlK8pLy+VpaUV+nDVLW4D6g7NYrqQ4hABv+95wZPHKypKxQU9sy+3rMTFxCrFmp7ofeGzW7pCe13n1rzytqJIwrpHM7JIkFeSubDnzF5PfdjBDNHBxXu/BlbXaWYlSDQlbf7RsMvKdyxYEKLw6TcJgzY+Ot5wZeT/VJC6IpHSioSQBLI0KykAMEkPa+0jcJMpcfnoG947WBkqNmaGq9X2p0tG25r/O2Xb2ZpZEKTUjCRrZikoaUjaTQLPjL+1etGpm/IMLE46Yzm9RmB7ealr3eMlQ1Y9NmPSumdKhnB5qev0ifykCMipnyuLjb2vXDlg16uXju+yHU89Zj+Bo+Wl3q6QLDPTocpbPPgEz/Toqru9Gx6Zb3Ydlzl97rxhvrn37bvcH3t+lSGDOSSY0/bxocqQ5+P80qOrSr2nv+eTPq/r2Jufnu3vsnuZmdLf06YOh0KC0n1o/u66D/2l2MNvz3Wn62VCoquj68ceJ3TuNsr/18byOifmY/9WXio/web80AR/2vv/3+KMoH90/P/hJ+n/aTvfrra7+Dda1PAvHVAOpT3urmjHP//+kGAOiVDof1wI6ZM0/WdY0dL1XvoHr6V/wkSkT/ri0473Kef70S8HBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHh38P/j8//dCl6wF9ngAAAABJRU5ErkJggg==" alt="شعار دليل السهرة" />
+          <div class="brand-text">
+            <h1>دليل السهرة</h1>
+          </div>
+        </div>
+        <div class="backup-menu" id="backupMenu">
+          <button id="backupToggle" class="backup-toggle" type="button" aria-label="خيارات النسخ الاحتياطي" aria-expanded="false">⋮</button>
+          <div id="backupDropdown" class="backup-dropdown" hidden>
+            <button id="exportBackupBtn" class="backup-item" type="button">⬇ تصدير نسخة احتياطية</button>
+            <button id="importBackupBtn" class="backup-item" type="button">⬆ استيراد نسخة احتياطية</button>
+          </div>
+          <input id="importBackupInput" type="file" accept=".json,application/json" hidden />
+        </div>
+      </div>
+      <p class="sub">سجلّي الخاص للأفلام والمسلسلات؛ ترتيب يدوي، ملاحظات، واختيار سريع لليلة.</p>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressText">0 من 27 تمت مشاهدته</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="bar"><i id="progressBar"></i></div>
+      </div>
+      <div class="controls">
+        <input id="searchInput" class="search" type="search" placeholder="ابحث بالاسم الإنجليزي أو العربي أو النوع..." />
+        <div id="filters" class="filters"></div>
+        <div class="toolbar">
+          <select id="sortSelect" class="select-sort" aria-label="ترتيب القائمة">
+            <option value="manual">ترتيبي اليدوي</option>
+            <option value="default">الترتيب الأصلي</option>
+            <option value="unwatched">لم يُشاهد أولاً</option>
+            <option value="alpha">أبجدي (A–Z)</option>
+          </select>
+          <button id="doneSortBtn" class="done-sort-btn" type="button" hidden>✓ إنهاء الترتيب</button>
+          <button id="randomBtn" class="random-btn" type="button">🎲 اختر لي</button>
+        </div>
+      </div>
+    </header>
+    <main id="grid" class="grid"></main>
+    <div id="loadMoreWrap" class="load-more-wrap" hidden>
+      <button id="loadMoreBtn" class="load-more-btn" type="button">عرض المزيد (+35)</button>
+      <div id="loadMoreInfo" class="load-more-info"></div>
+    </div>
+  </div>
+
+  <button id="topBtn" class="top-btn" type="button" title="العودة للأعلى">↑</button>
+
+  <dialog id="modal">
+    <div class="modal-banner" id="mBanner">
+      <div class="modal-art" id="mArt"></div>
+      <div class="modal-head">
+        <div>
+          <span class="badge" id="mMeta"></span>
+          <h2 id="mTitle" style="margin:8px 0 2px;font-family:'Tajawal',sans-serif;font-weight:800;font-size:21px;color:var(--text);direction:ltr;text-align:right;"></h2>
+          <div id="mArTitle" class="sub-ar"></div>
+        </div>
+        <button id="mClose" class="close-btn" type="button">إغلاق</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p id="mSynopsis" class="synopsis"></p>
+      <div id="mTip" class="note-box" hidden></div>
+      <div id="mParts" class="parts-box" hidden>
+        <div class="parts-head">
+          <span>تتبّع الأجزاء / المواسم</span>
+          <span id="mPartsCount">0/0</span>
+        </div>
+        <div id="mPartsGrid" class="parts-grid"></div>
+      </div>
+      <div>
+        <label for="mNote" class="meta" style="display:block;margin-bottom:6px;">ملاحظتك الشخصية</label>
+        <textarea id="mNote" class="note-input" placeholder="اكتب ملاحظة سريعة..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <a id="mSmartSearchAr" class="smart-btn search-action-btn" href="#" target="_blank" rel="noopener noreferrer">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span id="mSmartSearchArText">بحث</span>
+        </a>
+        <a id="mTrailerBtn" class="smart-btn trailer-action-btn" href="#" target="_blank" rel="noopener noreferrer">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"></path></svg>
+          <span id="mTrailerText">تريلر</span>
+        </a>
+      </div>
+      <button id="mWatch" class="watch-btn" type="button"></button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "cinema_watchlist_seen_v3";
+    const ORDER_KEY = "cinema_watchlist_order_v1";
+    const NOTES_KEY = "cinema_watchlist_notes_v1";
+
+
+    
+    const BATCH_SIZE = 35;
+    let ITEMS = [
+  {
+    "id": 1,
+    "title": "The Last of Us",
+    "arTitle": "ذا لاست أوف أس",
+    "type": "مسلسل",
+    "art": "spore",
+    "tip": "تجاوز الحلقة 3 والحلقة 7 من الموسم الأول؛ غير مهمة.",
+    "synopsis": "رحلة بقاء قاسية عبر عالم مدمّر بعد جائحة فطرية، حيث يرافق مهرب فتاة مراهقة قد تحمل مفتاح النجاة.",
+    "parts": [
+      {
+        "key": "s1",
+        "label": "الموسم 1",
+        "sub": "2023",
+        "query": "The Last of Us Season 1 S01 مشاهدة مترجم"
+      },
+      {
+        "key": "s2",
+        "label": "الموسم 2",
+        "sub": "2025",
+        "query": "The Last of Us Season 2 S02 مشاهدة مترجم"
+      }
+    ],
+    "poster": "Posters/the-last-of-us.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Alice in Borderland",
+    "arTitle": "أليس في أراضي الحدود",
+    "type": "مسلسل",
+    "art": "cards",
+    "synopsis": "شاب مهووس بالألعاب يجد نفسه وصديقيه في نسخة مهجورة من طوكيو تُجبرهم على خوض ألعاب بقاء دموية.",
+    "parts": [
+      {
+        "key": "s1",
+        "label": "الموسم 1",
+        "sub": "Season 1",
+        "query": "Alice in Borderland S01 Season 1"
+      },
+      {
+        "key": "s2",
+        "label": "الموسم 2",
+        "sub": "Season 2",
+        "query": "Alice in Borderland S02 Season 2"
+      },
+      {
+        "key": "s3",
+        "label": "الموسم 3",
+        "sub": "Season 3",
+        "query": "Alice in Borderland S03 Season 3"
+      }
+    ],
+    "poster": "Posters/alice-in-borderland.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Squid Game",
+    "arTitle": "لعبة الحبار",
+    "type": "مسلسل",
+    "art": "shapes",
+    "synopsis": "متسابقون مثقلون بالديون يقبلون دعوة غامضة للتنافس في ألعاب طفولة قاتلة مقابل جائزة مالية ضخمة.",
+    "parts": [
+      {
+        "key": "s1",
+        "label": "الموسم 1",
+        "sub": "Season 1",
+        "query": "Squid Game S01 Season 1"
+      },
+      {
+        "key": "s2",
+        "label": "الموسم 2",
+        "sub": "Season 2",
+        "query": "Squid Game S02 Season 2"
+      },
+      {
+        "key": "s3",
+        "label": "الموسم 3",
+        "sub": "Season 3",
+        "query": "Squid Game S03 Season 3"
+      }
+    ],
+    "poster": "Posters/squid-game.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Nine Puzzles",
+    "arTitle": "9 ألغاز",
+    "type": "مسلسل",
+    "art": "puzzle",
+    "synopsis": "تحقيق بوليسي مشوّق يتشابك فيه الغموض النفسي مع قطع أحجية تقود إلى حقيقة صادمة.",
+    "poster": "Posters/nine-puzzles.jpg"
+  },
+  {
+    "id": 5,
+    "title": "Teach You a Lesson",
+    "arTitle": "سألقنكم درساً",
+    "type": "فيلم",
+    "art": "scales",
+    "synopsis": "عمل جديد يتابع معلماً صارماً يفرض الانضباط داخل المدارس ويواجه تجاوزات الطلاب والنظام التعليمي بحزم.",
+    "poster": "Posters/teach-you-a-lesson.jpg"
+  },
+  {
+    "id": 6,
+    "title": "The Roundup",
+    "arTitle": "ذا راوند أب",
+    "type": "فيلم",
+    "art": "badge",
+    "synopsis": "أكشن وتحقيق سريع الإيقاع يلاحق فيه محقق صلب شبكة جريمة عابرة للحدود.",
+    "parts": [
+      {
+        "key": "p2",
+        "label": "الجزء الثاني (2022)",
+        "sub": "The Roundup",
+        "query": "The Roundup 2022 movie"
+      },
+      {
+        "key": "p3",
+        "label": "الجزء الثالث (2023)",
+        "sub": "The Roundup: No Way Out",
+        "query": "The Roundup No Way Out 2023"
+      },
+      {
+        "key": "p4",
+        "label": "الجزء الرابع (2024)",
+        "sub": "The Roundup: Punishment",
+        "query": "The Roundup Punishment 2024"
+      },
+      {
+        "key": "p5",
+        "label": "الجزء الخامس (2027)",
+        "sub": "The Roundup 5 • لم يُعرض",
+        "query": "The Roundup 5 2027"
+      }
+    ],
+    "poster": "Posters/the-roundup-no-way-out.jpg"
+  },
+  {
+    "id": 7,
+    "title": "Prison Break",
+    "arTitle": "بريزون بريك",
+    "type": "مسلسل",
+    "art": "bars",
+    "synopsis": "مهندس إنشائي يضع خطة معقدة لدخول سجن شديد الحراسة لتهريب شقيقه البريء من الإعدام.",
+    "parts": [
+      {
+        "key": "s1",
+        "label": "S1",
+        "sub": "الموسم 1",
+        "query": "Prison Break S01"
+      },
+      {
+        "key": "s2",
+        "label": "S2",
+        "sub": "الموسم 2",
+        "query": "Prison Break S02"
+      },
+      {
+        "key": "s3",
+        "label": "S3",
+        "sub": "الموسم 3",
+        "query": "Prison Break S03"
+      },
+      {
+        "key": "s4",
+        "label": "S4",
+        "sub": "الموسم 4",
+        "query": "Prison Break S04"
+      },
+      {
+        "key": "s5",
+        "label": "S5",
+        "sub": "الموسم 5",
+        "query": "Prison Break S05"
+      }
+    ],
+    "poster": "Posters/prison-break.jpg"
+  },
+  {
+    "id": 8,
+    "title": "Kidnap Game",
+    "arTitle": "لعبة الاختطاف",
+    "type": "مسلسل",
+    "art": "radar",
+    "synopsis": "دراما تشويق كورية تدور حول اختطافات وحسابات معقدة تتشابك فيها الشخصيات في لعبة بقاء خطيرة.",
+    "poster": "Posters/kidnap-game.jpg"
+  },
+  {
+    "id": 9,
+    "title": "Death Note",
+    "arTitle": "مذكرة الموت",
+    "type": "أنمي",
+    "art": "book",
+    "synopsis": "طالب عبقري يعثر على مذكرة خارقة تمنحه القدرة على إنهاء حياة أي شخص بمجرد كتابة اسمه وصورته في ذهنه.",
+    "poster": "Posters/death-note.jpg"
+  },
+  {
+    "id": 10,
+    "title": "The Seven Deadly Sins",
+    "arTitle": "الخطايا السبع المميتة",
+    "type": "أنمي",
+    "art": "crest",
+    "synopsis": "مغامرة فانتازيا وقتال تجمع فرساناً أسطوريين متهمين بالخيانة لاستعادة المملكة.",
+    "parts": [
+      {
+        "key": "s1",
+        "label": "الموسم 1",
+        "sub": "S1",
+        "query": "The Seven Deadly Sins Season 1"
+      },
+      {
+        "key": "s2",
+        "label": "الموسم 2",
+        "sub": "S2",
+        "query": "The Seven Deadly Sins Season 2"
+      },
+      {
+        "key": "s3",
+        "label": "الموسم 3",
+        "sub": "S3",
+        "query": "The Seven Deadly Sins Season 3"
+      },
+      {
+        "key": "s4",
+        "label": "الموسم 4",
+        "sub": "S4",
+        "query": "The Seven Deadly Sins Season 4"
+      }
+    ],
+    "poster": "Posters/the-seven-deadly-sins.jpg"
+  },
+  {
+    "id": 11,
+    "title": "Bloodhounds",
+    "arTitle": "صيد خارج الحلبة",
+    "type": "مسلسل",
+    "art": "ring",
+    "synopsis": "ملاكمان شابان يدخلان عالم الإقراض غير القانوني لمساعدة محتاجين، فتشتعل حرب شوارع خطيرة.",
+    "parts": [
+      {
+        "key": "s1",
+        "label": "الموسم 1",
+        "sub": "2023",
+        "query": "Bloodhounds Season 1 2023"
+      },
+      {
+        "key": "s2",
+        "label": "الموسم 2",
+        "sub": "2026",
+        "query": "Bloodhounds Season 2 2026"
+      }
+    ],
+    "poster": "Posters/bloodhounds.jpg"
+  },
+  {
+    "id": 12,
+    "title": "The Witch: Part 1. The Subversion",
+    "arTitle": "الساحرة",
+    "type": "فيلم",
+    "art": "crown",
+    "synopsis": "فتاة تفقد ذاكرتها وتعيش في هدوء، قبل أن يوقظ ماضيها قدرات قتالية مرعبة.",
+    "parts": [
+      {
+        "key": "p1",
+        "label": "الجزء 1",
+        "sub": "The Subversion",
+        "query": "The Witch Part 1 The Subversion 2018"
+      },
+      {
+        "key": "p2",
+        "label": "الجزء 2",
+        "sub": "The Other One",
+        "query": "The Witch Part 2 The Other One 2022"
+      }
+    ],
+    "poster": "Posters/the-witch.jpg"
+  },
+  {
+    "id": 13,
+    "title": "Colony",
+    "arTitle": "المستعمرة (2026)",
+    "type": "فيلم",
+    "art": "colony",
+    "synopsis": "إثارة ورعب كوري من إخراج يون سانغ-هو: يتحول مبنى خاضع للحجر الصحي إلى مصيدة بعد تفشّي فيروس متحوّل.",
+    "poster": "Posters/colony.jpg"
+  },
+  {
+    "id": 14,
+    "title": "The Gangster, the Cop, the Devil",
+    "arTitle": "العصابي والشرطي والشيطان",
+    "type": "فيلم",
+    "art": "gangster",
+    "synopsis": "أكشن وجريمة كوري يجمع بين زعيم عصابة ومحقّق عنيد في تحالف غير متوقع للإيقاع بقاتل متسلسل غامض.",
+    "poster": "Posters/the-gangster-the-cop-the-devil.jpg"
+  },
+  {
+    "id": 15,
+    "title": "Twelve",
+    "arTitle": "تويلف",
+    "type": "مسلسل",
+    "art": "twelve",
+    "synopsis": "فانتازيا وأكشن كورية تدور حول اثني عشر حامياً يمتلكون قوى مستوحاة من الأبراج للدفاع عن العالم أمام قوى الشر.",
+    "poster": "Posters/twelve.jpg"
+  },
+  {
+    "id": 16,
+    "title": "A Shop for Killers",
+    "arTitle": "متجر القتلة",
+    "type": "مسلسل",
+    "art": "killers",
+    "synopsis": "بعد وفاة عمها الغامض، تكتشف شابة أنه كان يدير متجراً سرياً للأسلحة فتصبح هدفاً لموجة من القتلة المحترفين.",
+    "parts": [
+      {
+        "key": "s1",
+        "label": "الموسم 1",
+        "sub": "2024",
+        "query": "A Shop for Killers Season 1 2024"
+      },
+      {
+        "key": "s2",
+        "label": "الموسم 2",
+        "sub": "2026",
+        "query": "A Shop for Killers Season 2 2026"
+      }
+    ],
+    "poster": "Posters/a-shop-for-killers.jpg"
+  },
+  {
+    "id": 17,
+    "title": "Mercy for None",
+    "arTitle": "بلا رحمة",
+    "type": "مسلسل",
+    "art": "mercy",
+    "synopsis": "دراما انتقام دموية تعود فيها شخصية سابقة من عالم العصابات لتصفية الحسابات بعد مقتل شقيقها.",
+    "poster": "Posters/mercy-for-none.jpg"
+  },
+  {
+    "id": 18,
+    "title": "Hellbound",
+    "arTitle": "الجحيم",
+    "type": "مسلسل",
+    "art": "hellbound",
+    "synopsis": "ظواهر خارقة تصدر أحكاماً بإدانة البشر إلى الجحيم علناً، فتشتعل الفوضى وتتصاعد سطوة جماعة دينية متطرفة.",
+    "parts": [
+      {
+        "key": "s1",
+        "label": "الموسم 1",
+        "sub": "Season 1",
+        "query": "Hellbound Season 1"
+      },
+      {
+        "key": "s2",
+        "label": "الموسم 2",
+        "sub": "Season 2",
+        "query": "Hellbound Season 2"
+      }
+    ],
+    "poster": "Posters/hellbound.jpg"
+  },
+  {
+    "id": 19,
+    "title": "Good Boy",
+    "arTitle": "الفتى الطيب",
+    "type": "مسلسل",
+    "art": "goodboy",
+    "synopsis": "أبطال سابقون في الملاكمة والألعاب الأولمبية ينضمون إلى وحدة شرطة خاصة لمحاربة الجريمة المنظمة.",
+    "poster": "Posters/good-boy.jpg"
+  },
+  {
+    "id": 20,
+    "title": "Night Has Come",
+    "arTitle": "حل الليل",
+    "type": "مسلسل",
+    "art": "night",
+    "synopsis": "طلاب مدرسة ثانوية يُجبرون خلال رحلة على خوض لعبة مافيا مميتة حقيقية يتناقص فيها العدد مع كل ليلة.",
+    "poster": "Posters/night-has-come.jpg"
+  },
+  {
+    "id": 21,
+    "title": "The Wonderfools",
+    "arTitle": "ذا وندرفولز",
+    "type": "مسلسل",
+    "art": "wonderfools",
+    "synopsis": "مجموعة من الأشخاص العاديين يكتسبون قدرات خارقة غير متوقعة ويحاولون إنقاذ مدينتهم بأسلوب أكشن وكوميديا.",
+    "poster": "Posters/the-wonderfools.jpg"
+  },
+  {
+    "id": 22,
+    "title": "Unstoppable",
+    "arTitle": "لا يمكن إيقافه",
+    "type": "فيلم",
+    "art": "unstoppable",
+    "synopsis": "أكشن كوري ببطولة دون لي؛ ينقلب عالم رجل هادئ رأساً على عقب بعد اختطاف زوجته.",
+    "poster": "Posters/unstoppable.jpg"
+  },
+  {
+    "id": 23,
+    "title": "Doctor Strange in the Multiverse of Madness",
+    "arTitle": "دكتور سترينج 2",
+    "type": "فيلم",
+    "art": "strange",
+    "synopsis": "يفتح دكتور سترينج أبواب الأكوان المتعددة بعد تعويذة خطيرة، ليواجه تهديدات كونية وانعكاسات مظلمة لقوته.",
+    "poster": "Posters/doctor-strange-2.jpg"
+  },
+  {
+    "id": 24,
+    "title": "Spider-Man: Homecoming",
+    "arTitle": "سبايدرمان: العودة للوطن",
+    "type": "فيلم",
+    "art": "homecoming",
+    "synopsis": "بيتر باركر يحاول إثبات نفسه كبطل خارق تحت إشراف توني ستارك بينما يواجه تاجر أسلحة خطيراً في نيويورك.",
+    "poster": "Posters/spider-man-homecoming.jpg"
+  },
+  {
+    "id": 25,
+    "title": "Jumanji (2017 & 2019)",
+    "arTitle": "جومانجي: الجزءان الأول والثاني",
+    "type": "فيلم",
+    "art": "jumanji",
+    "synopsis": "بوستر مدمج لفيلمي Welcome to the Jungle و The Next Level.",
+    "parts": [
+      {
+        "key": "2017",
+        "label": "جومانجي 2017",
+        "sub": "Welcome to the Jungle",
+        "query": "Jumanji Welcome to the Jungle 2017"
+      },
+      {
+        "key": "2019",
+        "label": "جومانجي 2019",
+        "sub": "The Next Level",
+        "query": "Jumanji The Next Level 2019"
+      }
+    ],
+    "poster": "Posters/jumanji.jpg"
+  },
+  {
+    "id": 26,
+    "title": "Venom",
+    "arTitle": "فينوم",
+    "type": "فيلم",
+    "art": "venom",
+    "synopsis": "ثلاثية أكشن وخيال علمي: صحفي استقصائي يندمج جسده مع كائن فضائي تكافلي مظلم (Venom 2018، Let There Be Carnage 2021، وThe Last Dance 2024).",
+    "parts": [
+      {
+        "key": "p1",
+        "label": "الجزء 1 (2018)",
+        "sub": "Venom",
+        "query": "Venom 2018 movie"
+      },
+      {
+        "key": "p2",
+        "label": "الجزء 2 (2021)",
+        "sub": "Let There Be Carnage",
+        "query": "Venom Let There Be Carnage 2021"
+      },
+      {
+        "key": "p3",
+        "label": "الجزء 3 (2024)",
+        "sub": "The Last Dance",
+        "query": "Venom The Last Dance 2024"
+      }
+    ],
+    "poster": "Posters/venom.jpg"
+  },
+  {
+    "id": 27,
+    "title": "Mantis",
+    "arTitle": "مانتيس",
+    "type": "فيلم",
+    "art": "killers",
+    "synopsis": "فيلم أكشن وإثارة كوري يدور حول قاتل مأجور محترف يعود إلى عالم القتلة ليجد نفسه وسط صراع محتدم على القمة.",
+    "poster": "Posters/mantis.jpg"
+  }
+];
+    let visibleLimit = BATCH_SIZE;
+    let activeFilter = "الكل";
+    let sortMode = "manual";
+    let manualEditing = false;
+    let randomMode = false;
+    let randomHistory = [];
+    let query = "";
+    let activeModalId = null;
+    let activePartKey = null;
+
+    const loadJson = (key, fallback) => {
+      try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; }
+    };
+    function migrateSeenStorage() {
+      const legacyKeys = ["cinema_watchlist_seen_v2", "cinema_watchlist_seen_v1"];
+      const currentRaw = localStorage.getItem(STORAGE_KEY);
+      let current = loadJson(STORAGE_KEY, {});
+      if (Array.isArray(current)) {
+        const obj = {}; current.forEach(id => { obj[String(id)] = true; }); current = obj;
+      }
+      let merged = { ...(current && typeof current === "object" ? current : {}) };
+      let changed = false;
+      legacyKeys.forEach(k => {
+        const raw = localStorage.getItem(k);
+        if (!raw) return;
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            parsed.forEach(id => { merged[String(id)] = true; changed = true; });
+          } else if (parsed && typeof parsed === "object") {
+            Object.entries(parsed).forEach(([id, val]) => {
+              if (val && !(id in merged)) { merged[id] = true; changed = true; }
+            });
+          }
+        } catch {}
+      });
+      if (!currentRaw && Object.keys(merged).length) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch {}
+      } else if (changed) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch {}
+      }
+      return merged;
+    }
+    let seen = migrateSeenStorage();
+    let notes = loadJson(NOTES_KEY, {});
+    let manualOrder = loadJson(ORDER_KEY, []);
+
+    function syncOrderWithItems() {
+      const allIds = ITEMS.map(i => i.id);
+      manualOrder = [...manualOrder.filter(id => allIds.includes(id)), ...allIds.filter(id => !manualOrder.includes(id))];
+    }
+
+    const saveSeen = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(seen));
+    const saveOrder = () => localStorage.setItem(ORDER_KEY, JSON.stringify(manualOrder));
+    const saveNotes = () => localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+
+    const getItemStatus = (item) => {
+      if (Array.isArray(item.parts) && item.parts.length > 1) {
+        const done = item.parts.filter(p => Boolean(seen[`${item.id}:${p.key}`])).length;
+        return { done, total: item.parts.length, complete: done === item.parts.length, partial: done > 0 && done < item.parts.length };
+      }
+      const done = Boolean(seen[String(item.id)]) ? 1 : 0;
+      return { done, total: 1, complete: done === 1, partial: false };
+    };
+    const getTotalDoneCount = () => ITEMS.filter(i => getItemStatus(i).complete).length;
+    const getUnwatchedCount = () => ITEMS.filter(i => !getItemStatus(i).complete).length;
+
+    const showToast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 1800);
+    };
+
+    const copyText = async (text) => {
+      try { await navigator.clipboard.writeText(text); showToast(`تم نسخ: ${text}`); }
+      catch { showToast("تعذّر النسخ التلقائي"); }
+    };
+
+    const toggleSeen = (id, partKey = null) => {
+      const item = ITEMS.find(i => i.id === id);
+      if (!item) return;
+      if (partKey) {
+        const k = `${id}:${partKey}`;
+        seen[k] ? delete seen[k] : (seen[k] = true);
+      } else if (Array.isArray(item.parts) && item.parts.length > 1) {
+        const st = getItemStatus(item);
+        item.parts.forEach(p => st.complete ? delete seen[`${id}:${p.key}`] : (seen[`${id}:${p.key}`] = true));
+      } else {
+        const k = String(id);
+        seen[k] ? delete seen[k] : (seen[k] = true);
+      }
+      saveSeen(); render();
+      if (activeModalId === id) syncModal();
+    };
+
+    const moveManual = (id, delta) => {
+      const idx = manualOrder.indexOf(id);
+      const next = idx + delta;
+      if (idx < 0 || next < 0 || next >= manualOrder.length) return;
+      [manualOrder[idx], manualOrder[next]] = [manualOrder[next], manualOrder[idx]];
+      saveOrder(); render();
+    };
+
+    const moveToTop = (id) => {
+      const idx = manualOrder.indexOf(id);
+      if (idx <= 0) return;
+      manualOrder.splice(idx, 1);
+      manualOrder.unshift(id);
+      saveOrder(); render();
+      showToast("تم النقل للأعلى");
+    };
+
+    const gridEl = document.getElementById("grid");
+    const filtersEl = document.getElementById("filters");
+    const searchEl = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const doneSortBtn = document.getElementById("doneSortBtn");
+    const modal = document.getElementById("modal");
+
+    function renderFilters() {
+      const counts = {
+        "الكل": ITEMS.length,
+        "فيلم": ITEMS.filter(i => i.type === "فيلم").length,
+        "مسلسل": ITEMS.filter(i => i.type === "مسلسل").length,
+        "أنمي": ITEMS.filter(i => i.type === "أنمي").length,
+        "لم يُشاهد": getUnwatchedCount(),
+        "مشاهد": getTotalDoneCount()
+      };
+      filtersEl.innerHTML = "";
+      Object.entries(counts).forEach(([label, count]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (activeFilter === label ? " active" : "");
+        btn.textContent = `${label} (${count})`;
+        btn.onclick = () => { activeFilter = label; visibleLimit = BATCH_SIZE; render(); };
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function getOrderedItems() {
+      const q = query.trim().toLowerCase();
+      let list = ITEMS.filter(item => {
+        const st = getItemStatus(item);
+        if (activeFilter === "لم يُشاهد" && st.complete) return false;
+        if (activeFilter === "مشاهد" && !st.complete) return false;
+        if (["مسلسل", "فيلم", "أنمي"].includes(activeFilter) && item.type !== activeFilter) return false;
+        if (!q) return true;
+        return item.title.toLowerCase().includes(q) || item.arTitle.toLowerCase().includes(q) || item.type.toLowerCase().includes(q);
+      });
+      if (sortMode === "manual") {
+        list.sort((a, b) => manualOrder.indexOf(a.id) - manualOrder.indexOf(b.id));
+      } else if (sortMode === "unwatched") {
+        list.sort((a, b) => Number(getItemStatus(a).complete) - Number(getItemStatus(b).complete));
+      } else if (sortMode === "alpha") {
+        list.sort((a, b) => a.title.localeCompare(b.title));
+      }
+      return list;
+    }
+
+
+    // مسارات البوسترات المحلية فقط (داخل مجلد posters/) - أضف سطراً واحداً لكل عمل جديد
+    const POSTERS = {};
+
+    // تنظيف أي كاش قديم للصور الخارجية من المتصفح
+    ["cinema_watchlist_posters_v4", "cinema_watchlist_posters_v5", "cinema_watchlist_posters_local_v1"].forEach(k => {
+      try { localStorage.removeItem(k); } catch {}
+    });
+
+    function render() {
+      renderFilters();
+      doneSortBtn.hidden = !(sortMode === "manual" && manualEditing);
+
+      const total = ITEMS.length;
+      const done = getTotalDoneCount();
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progressText").textContent = `${done} من ${total} تمت مشاهدته`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+
+      const list = getOrderedItems();
+      gridEl.innerHTML = "";
+      list.forEach((item, idx) => {
+        const st = getItemStatus(item);
+        const rank = String(manualOrder.indexOf(item.id) + 1).padStart(2, "0");
+        const posterUrl = item.poster || POSTERS[item.id] || "";
+        const card = document.createElement("article");
+        card.className = "card reveal";
+        card.style.transitionDelay = `${Math.min((idx % 4) * 55, 220)}ms`;
+        const moveHtml = (sortMode === "manual" && manualEditing) ? `
+          <div class="move-row">
+            <button class="move-btn" type="button" ${idx === 0 ? "disabled" : ""} title="تقديم">→</button>
+            <button class="move-btn" type="button" ${idx === 0 ? "disabled" : ""} title="للأول">⤒</button>
+            <button class="move-btn" type="button" ${idx === list.length - 1 ? "disabled" : ""} title="تأخير">←</button>
+          </div>` : "";
+        card.innerHTML = `
+          <div class="poster">
+            ${posterUrl ? `<img class="poster-img" loading="lazy" src="${posterUrl}" alt="${item.title}" onerror="this.remove();" />` : ""}
+            <div class="poster-top">
+              ${item.tip ? `<span class="warn-dot" title="يوجد تنبيه">!</span>` : `<span></span>`}
+              <span class="rank-num">${rank}</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="title-row">
+              <div class="title-ar">${item.arTitle}</div>
+              <span class="type-pill">${item.type}</span>
+            </div>
+            ${item.tip ? `<div class="tip-strip">⚠ ${item.tip}</div>` : ""}
+            <div class="meta">${st.total > 1 ? `${st.done}/${st.total} مكتمل` : (st.complete ? "مكتمل" : "لم يُشاهد")}</div>
+            ${st.total > 1 ? `<div class="card-progress"><i style="width:${Math.round((st.done / st.total) * 100)}%"></i></div>` : ""}
+            ${moveHtml}
+            <button class="watch-btn ${st.complete ? "done" : ""}" type="button">${st.complete ? "✓ شاهدته" : "لم يُشاهد"}</button>
+          </div>`;
+        card.querySelector(".poster").onclick = () => openModal(item, false);
+        card.querySelector(".title-ar").onclick = () => openModal(item, false);
+        card.querySelector(".watch-btn").onclick = () => toggleSeen(item.id);
+        if (sortMode === "manual" && manualEditing) {
+          const btns = card.querySelectorAll(".move-btn");
+          btns[0].onclick = () => moveManual(item.id, -1);
+          btns[1].onclick = () => moveToTop(item.id);
+          btns[2].onclick = () => moveManual(item.id, 1);
+        }
+        gridEl.appendChild(card);
+      });
+    }
+
+    function openModal(item, fromRandom = false) {
+      activeModalId = item.id;
+      randomMode = fromRandom;
+      activePartKey = null;
+
+      const partsBox = document.getElementById("mParts");
+      const partsGrid = document.getElementById("mPartsGrid");
+      const partsCount = document.getElementById("mPartsCount");
+      partsGrid.replaceChildren();
+      partsCount.textContent = "";
+      partsBox.hidden = true;
+      partsBox.style.display = "none";
+
+      const hasParts = Array.isArray(item.parts) && item.parts.length > 1;
+      if (hasParts) {
+        activePartKey = (item.parts.find(p => !seen[`${item.id}:${p.key}`]) || item.parts[0]).key;
+      }
+
+      const modalPosterUrl = item.poster || POSTERS[item.id] || "";
+      document.getElementById("mArt").innerHTML = `<img class="modal-poster-img" src="${modalPosterUrl}" alt="${item.title}" onerror="this.style.display='none'" />`;
+      document.getElementById("mTitle").textContent = item.title;
+      document.getElementById("mArTitle").textContent = item.arTitle;
+      document.getElementById("mMeta").textContent = item.type;
+      document.getElementById("mSynopsis").textContent = item.synopsis;
+      const tipEl = document.getElementById("mTip");
+      tipEl.hidden = !item.tip;
+      tipEl.textContent = item.tip ? `تنبيه: ${item.tip}` : "";
+      const noteEl = document.getElementById("mNote");
+      noteEl.value = notes[String(item.id)] || "";
+      noteEl.oninput = () => { notes[String(item.id)] = noteEl.value; saveNotes(); };
+      syncModal();
+      if (!modal.open) modal.showModal();
+    }
+
+    function syncModal() {
+      const item = ITEMS.find(i => i.id === activeModalId);
+      if (!item) return;
+      const st = getItemStatus(item);
+      const partsBox = document.getElementById("mParts");
+      const partsGrid = document.getElementById("mPartsGrid");
+      const partsCount = document.getElementById("mPartsCount");
+      let activePart = null;
+
+      if (Array.isArray(item.parts) && item.parts.length > 1) {
+        activePart = item.parts.find(p => p.key === activePartKey) || item.parts[0];
+        partsBox.hidden = false;
+        partsBox.style.display = "";
+        partsCount.textContent = `${st.done}/${st.total} مكتمل • البحث: ${activePart.label}`;
+        partsGrid.innerHTML = "";
+        item.parts.forEach(p => {
+          const done = Boolean(seen[`${item.id}:${p.key}`]);
+          const sel = activePart && activePart.key === p.key;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "part-btn" + (done ? " done" : "") + (sel ? " selected" : "");
+          const lensHtml = sel ? `<span class="part-lens" data-lens="1" title="الجزء المحدد للبحث">🔍</span>` : "";
+          btn.innerHTML = `<span class="part-top"><span>${done ? "✓ " : ""}${p.label}</span>${lensHtml}</span><small>${p.sub || ""}</small>`;
+          btn.onclick = (e) => {
+            if (e.target && e.target.closest('[data-lens="1"]')) {
+              showToast(`هدف البحث الحالي: ${p.label}`);
+              return;
+            }
+            if (!sel) {
+              activePartKey = p.key;
+              syncModal();
+              showToast(`تم اختيار ${p.label} للبحث`);
+              return;
+            }
+            toggleSeen(item.id, p.key);
+          };
+          partsGrid.appendChild(btn);
+        });
+      } else {
+        activePartKey = null;
+        partsGrid.innerHTML = "";
+        partsCount.textContent = "";
+        partsBox.hidden = true;
+        partsBox.style.display = "none";
+      }
+
+      const watchBtn = document.getElementById("mWatch");
+      watchBtn.className = "watch-btn" + (st.complete ? " done" : "");
+      watchBtn.textContent = Array.isArray(item.parts) && item.parts.length
+        ? (st.complete ? "✓ تم إكمال جميع الأجزاء (إلغاء الكل)" : "تحديد جميع الأجزاء كمشاهدة")
+        : (st.complete ? "✓ شاهدته (إلغاء)" : "لم يُشاهد");
+
+      const targetEn = activePart ? (activePart.query || `${item.title} ${activePart.sub || activePart.label}`) : item.title;
+      const targetAr = activePart ? `${item.arTitle} ${activePart.label} ${activePart.sub || ""}`.trim() : item.arTitle;
+      const kind = item.type === "فيلم" ? "فيلم" : item.type === "أنمي" ? "أنمي" : "مسلسل";
+      const qAr = activePart ? `${targetEn} ${item.arTitle} ${kind}` : `${item.arTitle} ${item.title} مشاهدة ${kind} مترجم`;
+      const qTrailer = `${targetEn} official trailer`;
+
+      const smartAr = document.getElementById("mSmartSearchAr");
+      const smartArText = document.getElementById("mSmartSearchArText");
+      if (smartArText) {
+        smartArText.textContent = activePart ? `بحث (${activePart.label})` : "بحث";
+      }
+      smartAr.href = `https://www.google.com/search?hl=ar&q=${encodeURIComponent(qAr)}`;
+      smartAr.onclick = () => copyText(targetAr);
+
+      const trailerBtn = document.getElementById("mTrailerBtn");
+      const trailerText = document.getElementById("mTrailerText");
+      if (trailerText) {
+        trailerText.textContent = activePart ? `تريلر (${activePart.label})` : "تريلر";
+      }
+      trailerBtn.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(qTrailer)}`;
+      trailerBtn.onclick = null;
+
+      watchBtn.onclick = () => toggleSeen(item.id);
+    }
+
+    function pickRandom() {
+      const filterType = ["فيلم", "مسلسل", "أنمي"].includes(activeFilter) ? activeFilter : null;
+      let pool = ITEMS.filter(i => !getItemStatus(i).complete && (!filterType || i.type === filterType));
+      if (pool.length < 2) {
+        const fallback = ITEMS.filter(i => !getItemStatus(i).complete);
+        pool = fallback.length >= 2 ? fallback : ITEMS.slice();
+      }
+
+      const currentId = modal.open ? activeModalId : (randomHistory[randomHistory.length - 1] ?? null);
+      randomHistory = randomHistory.filter(id => pool.some(p => p.id === id));
+      let candidates = pool.filter(i => !randomHistory.includes(i.id) && i.id !== currentId);
+
+      if (!candidates.length) {
+        randomHistory = currentId != null ? [currentId] : [];
+        candidates = pool.filter(i => i.id !== currentId);
+        if (!candidates.length) candidates = pool;
+      }
+
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      randomHistory.push(pick.id);
+      if (randomHistory.length >= pool.length) {
+        randomHistory = [pick.id];
+      }
+      openModal(pick, true);
+    }
+
+    searchEl.oninput = (e) => { query = e.target.value; visibleLimit = BATCH_SIZE; render(); };
+    sortSelect.onchange = (e) => {
+      sortMode = e.target.value;
+      manualEditing = (sortMode === "manual");
+      visibleLimit = BATCH_SIZE;
+      render();
+    };
+    doneSortBtn.onclick = () => {
+      manualEditing = false;
+      render();
+      showToast("تم حفظ الترتيب وإخفاء الأسهم");
+    };
+
+        document.getElementById("randomBtn").onclick = pickRandom;
+    document.getElementById("mClose").onclick = () => { randomMode = false; activeModalId = null; activePartKey = null; const pb = document.getElementById("mParts"); pb.hidden = true; pb.style.display = "none"; document.getElementById("mPartsGrid").replaceChildren(); document.getElementById("mPartsCount").textContent = ""; modal.close(); };
+    modal.onclick = (e) => { if (e.target === modal) { randomMode = false; modal.close(); } };
+
+    const topBtn = document.getElementById("topBtn");
+    window.addEventListener("scroll", () => topBtn.classList.toggle("show", window.scrollY > 360), { passive: true });
+    topBtn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+    window.addEventListener("error", (ev) => {
+      const g = document.getElementById("grid");
+      if (g && !g.children.length) {
+        g.innerHTML = `<div style="grid-column:1/-1;padding:18px;border-radius:14px;border:1px solid rgba(247,213,148,0.4);background:rgba(19,27,38,0.9);color:#f7d594;text-align:center;">حدث خطأ أثناء العرض: ${ev.message || "خطأ غير معروف"}</div>`;
+      }
+    });
+
+    const revealObserver = ("IntersectionObserver" in window)
+      ? new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { root: null, rootMargin: "0px 0px -6% 0px", threshold: 0.08 })
+      : null;
+
+    function observeCards() {
+      const cards = gridEl.querySelectorAll(".card.reveal");
+      if (!revealObserver) {
+        cards.forEach(c => c.classList.add("is-visible"));
+        return;
+      }
+      cards.forEach((card, i) => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.96) {
+          card.classList.add("is-visible");
+          revealObserver.unobserve(card);
+        } else {
+          revealObserver.observe(card);
+        }
+      });
+    }
+
+    const loadMoreWrap = document.getElementById("loadMoreWrap");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    const loadMoreInfo = document.getElementById("loadMoreInfo");
+
+    const _origRender = render;
+    render = function() {
+      _origRender();
+      const ordered = getOrderedItems();
+      const cards = Array.from(gridEl.children);
+      const shownCount = Math.min(visibleLimit, ordered.length);
+      cards.forEach((card, i) => {
+        if (i >= shownCount) card.remove();
+      });
+      if (ordered.length > BATCH_SIZE) {
+        loadMoreWrap.hidden = false;
+        loadMoreInfo.textContent = `المعروض ${shownCount} من ${ordered.length}`;
+        if (shownCount < ordered.length) {
+          const nextBatch = Math.min(BATCH_SIZE, ordered.length - shownCount);
+          loadMoreBtn.textContent = `عرض المزيد (+${nextBatch})`;
+          loadMoreBtn.disabled = false;
+        } else {
+          loadMoreBtn.textContent = "تم عرض جميع النتائج";
+          loadMoreBtn.disabled = true;
+        }
+      } else {
+        loadMoreWrap.hidden = true;
+      }
+      requestAnimationFrame(observeCards);
+    };
+
+    loadMoreBtn.onclick = () => {
+      visibleLimit += BATCH_SIZE;
+      render();
+    };
+
+
+    // === النسخ الاحتياطي (تصدير / استيراد) — كتلة معزولة ===
+    (function setupBackupMenu() {
+      const toggle = document.getElementById("backupToggle");
+      const dropdown = document.getElementById("backupDropdown");
+      const exportBtn = document.getElementById("exportBackupBtn");
+      const importBtn = document.getElementById("importBackupBtn");
+      const importInput = document.getElementById("importBackupInput");
+      if (!toggle || !dropdown || !exportBtn || !importBtn || !importInput) return;
+
+      const closeMenu = () => {
+        dropdown.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+      };
+
+      toggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = dropdown.hidden;
+        dropdown.hidden = !willOpen;
+        toggle.setAttribute("aria-expanded", String(willOpen));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!dropdown.hidden && !e.target.closest("#backupMenu")) closeMenu();
+      });
+
+      exportBtn.addEventListener("click", () => {
+        closeMenu();
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const dd = String(now.getDate()).padStart(2, "0");
+        const filename = `daleel-alsahra-backup-${yyyy}-${mm}-${dd}.json`;
+        const payload = {
+          app: "دليل السهرة",
+          version: 1,
+          exportedAt: now.toISOString(),
+          seen,
+          notes,
+          manualOrder
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("تم التصدير — لا تنسَ حذف النسخة القديمة");
+      });
+
+      importBtn.addEventListener("click", () => {
+        closeMenu();
+        importInput.value = "";
+        importInput.click();
+      });
+
+      importInput.addEventListener("change", () => {
+        const file = importInput.files && importInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ""));
+            const valid = parsed && typeof parsed === "object" &&
+              (parsed.seen && typeof parsed.seen === "object" ||
+               parsed.notes && typeof parsed.notes === "object" ||
+               Array.isArray(parsed.manualOrder));
+            if (!valid) {
+              alert("ملف النسخة الاحتياطية غير صالح أو لا يطابق بيانات دليل السهرة.");
+              return;
+            }
+            const ok = confirm("سيتم استبدال بيانات المشاهدة والملاحظات والترتيب الحالية بالنسخة المختارة. هل تريد المتابعة؟");
+            if (!ok) return;
+            if (parsed.seen && typeof parsed.seen === "object") {
+              seen = parsed.seen;
+              saveSeen();
+            }
+            if (parsed.notes && typeof parsed.notes === "object") {
+              notes = parsed.notes;
+              saveNotes();
+            }
+            if (Array.isArray(parsed.manualOrder)) {
+              manualOrder = parsed.manualOrder;
+              syncOrderWithItems();
+              saveOrder();
+            }
+            render();
+            showToast("تم استيراد النسخة الاحتياطية بنجاح");
+          } catch {
+            alert("تعذّرت قراءة الملف. تأكد أنه ملف JSON صالح.");
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      });
+    })();
+
+    function initApp() {
+      syncOrderWithItems();
+      render();
+    }
+    initApp();
+
+  </script>
+</body>
+</html>
